@@ -72,8 +72,8 @@ Prompt: [`skills/transfer-review/SKILL.md`](../skills/transfer-review/SKILL.md)
 
 | | |
 |---|---|
-| **Purpose** | An extra check of the handoff document before it is approved, to catch errors that the giver and the receiver might miss. |
-| **Run by** | The giver or the receiver, after the quiz is written and before the PR is approved. |
+| **Purpose** | A check of the handoff document before the receiver sees it, to catch errors that the giver might miss. |
+| **Run by** | The giver, after the quiz is written and before opening the handoff PR for the first time. It is required, but its status does not block the PR. |
 | **Input** | The handoff document, its cited sources, Git history, and the template. |
 | **Output** | Findings in the chat only, each with an ID (R1, R2, ...), location, issue, evidence, impact, and suggested fix, ranked as Blocker, Warning, or Suggestion. An overall status: `NEEDS CORRECTION`, `NEEDS VERIFICATION`, or `READY FOR HUMAN REVIEW`. It does not change the document. |
 
@@ -86,7 +86,7 @@ Prompt: [`skills/transfer-review/SKILL.md`](../skills/transfer-review/SKILL.md)
 - Never give `READY FOR HUMAN REVIEW` when the quiz is missing or a check could not be completed.
 - Use read-only inspection. Do not run project scripts or modify code.
 
-**Human control points:** the giver decides which findings to fix. The result is a report, not an approval.
+**Human control points:** the giver decides which findings to fix and when to open the PR. The result is a report, not an approval.
 
 ## Known failure modes
 

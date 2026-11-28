@@ -107,3 +107,9 @@ Why: The course requires every team member be code steward at least twice accros
 **Why:** In the walking skeleton session (#45), the giver had no skill for writing answers back. Running `transfer-prepare` again would regenerate the draft or stop because the file exists. Regenerating loses the giver's corrections, changes text that the receiver already read, and forces the quiz to be rewritten instead of revised. Editing the same document keeps the PR diff readable, so the receiver can see what changed.
 **Alternative rejected:** A separate update skill (it would repeat the source and safety rules of `transfer-prepare`). Leaving updates to the giver by hand (answers lose their sources and Open Questions are not checked off consistently). Asking the user for the mode every time (an extra question when the existing document already shows it).
 **Led by:** Eric
+
+## 2026-11-29 - Require the giver to run transfer-review before opening the handoff PR
+**What:** The giver runs `transfer-review` after the quiz is written and before opening the handoff PR, and decides which findings to fix. A `READY FOR HUMAN REVIEW` status is not required. (#55)
+**Why:** The docs disagreed on whether the review was optional and who runs it. The skill reads the answer key and reports only in the chat, so it fits the giver before the PR, not the receiver before Take.
+**Alternative rejected:** Keeping it optional (easy to skip). Requiring `READY FOR HUMAN REVIEW` (open Open Questions and items that cannot be verified would block the PR).
+**Led by:** Eric

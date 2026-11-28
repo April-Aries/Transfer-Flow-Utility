@@ -92,7 +92,7 @@ The giver decides what the right answers are. Check your draft answer key agains
    - The document does not say what the giver meant: ask the giver to add it to the document, as in G4.
 3. Show the giver the full quiz: questions, topics, options, answer key, and sources. Ask: Is this point really important? Is anything important missing? The giver may change, add, or remove questions. Check every changed or new question with steps 1 and 2 again. The giver's version is final, as long as it still follows G2 and G3. If a change leaves fewer than two questions, or no question on the Why or the What, tell the giver and ask how to fix it.
 4. Only after the giver approves, replace the content of the Quiz section with the quiz, using the format in [Quiz format](#quiz-format). Do not change any other section of the document.
-5. Tell the giver to commit and push the change to the handoff PR. Do not commit or push unless the giver asks you to.
+5. Tell the giver the next step. If the handoff PR is not open yet, tell the giver to run `transfer-review` and fix the findings they agree with, then commit, push, and open the PR. If the PR is already open, tell the giver to commit and push the change to it. Do not commit, push, or run `transfer-review` unless the giver asks you to.
 
 ### G6. Revise an existing quiz
 
