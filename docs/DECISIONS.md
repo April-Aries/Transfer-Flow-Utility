@@ -102,11 +102,45 @@ Why: The course requires every team member be code steward at least twice accros
 **Alternative rejected:** Separate `CLAUDE.md` and `AGENTS.md` with the same content (two copies to keep in sync). Writing the failure modes now (they would be guesses until the test cases have run).
 **Led by:** Eric
 
+## 2026-11-27 - Add Overall handoff scope to transfer-prepare
+**What:** Updated `skills/transfer-prepare/SKILL.md` to support an Overall (entire project) handoff scope, in addition to specific tasks, features, branches, commits, or files. The skill now lets the giver choose a scope when it is unclear and skips unnecessary questions when the scope is already specified. Overall mode covers the project's major components, decisions, work status, and next steps while keeping Git version information separate.
+**Why:** The previous design focused on handing off specific parts of a project, but users may also need to transfer the entire project context. Adding an Overall option improves flexibility and user experience while preventing confusion between the handoff scope and Git branches.
+**Alternative rejected**: Limiting handoffs to specific tasks or files. Treating Overall as a Git scope that automatically combines all branches, which could incorrectly present unmerged work as completed.
+**Led by:** Che-Wei
+
 ## 2026-11-27 - Update the existing handoff document instead of regenerating it
 **What:** `transfer-prepare` first looks for an existing handoff document for the handoff. If it finds one, it runs in Update mode: it collects the giver's corrections, the unchecked Open Questions, and the receiver's unanswered comments on the handoff PR (read with `gh`, or pasted by the giver), looks for answers in the sources, asks the giver about the rest in one message, and edits only the affected parts of the same document after the giver approves every change. It drafts replies to the PR comments and posts them only after the giver confirms them and has pushed the update. Update mode is used both before the PR (correcting the draft) and after it (answering the receiver).
 **Why:** In the walking skeleton session (#45), the giver had no skill for writing answers back. Running `transfer-prepare` again would regenerate the draft or stop because the file exists. Regenerating loses the giver's corrections, changes text that the receiver already read, and forces the quiz to be rewritten instead of revised. Editing the same document keeps the PR diff readable, so the receiver can see what changed.
 **Alternative rejected:** A separate update skill (it would repeat the source and safety rules of `transfer-prepare`). Leaving updates to the giver by hand (answers lose their sources and Open Questions are not checked off consistently). Asking the user for the mode every time (an extra question when the existing document already shows it).
 **Led by:** Eric
+
+## 2026-11-28 - Code steward: Assign remaining PRs to review in CP2
+**What:** Summarize PR review assignments for #32 through #54.
+**Why:** In 2026-11-21 iteration, Luke mentioned everyone becomes code steward for 2 consecutive PRs, then iterate to the next one. But several issues below raised. This entry tries to summarize how the code steward iteration runs until now, then assign the remaining PRs to corresponding reviewer.
+  1. Sometimes the code steward is the developer, who cannot review his own PR.
+  2. Members forgot to record who is the next code steward in DECISIONS.md
+  3. Members needed more time to review the PR, but blocked the later PRs.
+**Handoff notes:**
+
+| PR | Developer | Reviewer | Note |
+| :--: | :-- | :-- | :-- |
+| #32 | Eric | Che-Wei |  |
+| #33 | Eric | Che-Wei |  |
+| #34 | Che-Wei | Luke |  |
+| #36 | Eric | Freddy | Code steward changed |
+| #37 | Luke | Freddy |  |
+| #39 | Eric | Che-Wei |  |
+| #42 | Eric | Che-Wei |  |
+| #43 | Eric | Luke |  |
+| #48 | Freddy | Eric |  |
+| #50 | Eric | Luke | Eric is the author; Luke reviews #50, and Eric reviews #48. |
+| #52 | Che-Wei |  | closed |
+| #53 | Che-Wei | Eric |  |
+| #54 | Luke | Freddy | This entry |
+
+After #53, the next code steward is Freddy.
+
+**Led by:** Luke
 
 ## 2026-11-29 - Require the giver to run transfer-review before opening the handoff PR
 **What:** The giver runs `transfer-review` after the quiz is written and before opening the handoff PR, and decides which findings to fix. A `READY FOR HUMAN REVIEW` status is not required. If a fix changes what the quiz covers, the giver revises the affected questions before opening the PR. (#55)
