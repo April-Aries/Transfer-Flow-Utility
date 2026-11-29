@@ -102,6 +102,12 @@ Why: The course requires every team member be code steward at least twice accros
 **Alternative rejected:** Separate `CLAUDE.md` and `AGENTS.md` with the same content (two copies to keep in sync). Writing the failure modes now (they would be guesses until the test cases have run).
 **Led by:** Eric
 
+## 2026-11-27 - Add Overall handoff scope to transfer-prepare
+**What:** Updated `skills/transfer-prepare/SKILL.md` to support an Overall (entire project) handoff scope, in addition to specific tasks, features, branches, commits, or files. The skill now lets the giver choose a scope when it is unclear and skips unnecessary questions when the scope is already specified. Overall mode covers the project's major components, decisions, work status, and next steps while keeping Git version information separate.
+**Why:** The previous design focused on handing off specific parts of a project, but users may also need to transfer the entire project context. Adding an Overall option improves flexibility and user experience while preventing confusion between the handoff scope and Git branches.
+**Alternative rejected**: Limiting handoffs to specific tasks or files. Treating Overall as a Git scope that automatically combines all branches, which could incorrectly present unmerged work as completed.
+**Led by:** Che-Wei
+
 ## 2026-11-27 - Update the existing handoff document instead of regenerating it
 **What:** `transfer-prepare` first looks for an existing handoff document for the handoff. If it finds one, it runs in Update mode: it collects the giver's corrections, the unchecked Open Questions, and the receiver's unanswered comments on the handoff PR (read with `gh`, or pasted by the giver), looks for answers in the sources, asks the giver about the rest in one message, and edits only the affected parts of the same document after the giver approves every change. It drafts replies to the PR comments and posts them only after the giver confirms them and has pushed the update. Update mode is used both before the PR (correcting the draft) and after it (answering the receiver).
 **Why:** In the walking skeleton session (#45), the giver had no skill for writing answers back. Running `transfer-prepare` again would regenerate the draft or stop because the file exists. Regenerating loses the giver's corrections, changes text that the receiver already read, and forces the quiz to be rewritten instead of revised. Editing the same document keeps the PR diff readable, so the receiver can see what changed.
