@@ -95,3 +95,9 @@ Why: The course requires every team member be code steward at least twice accros
 **Why:** Users need one entry point to follow the handoff workflow without manually switching skills or duplicating their rules.
 **Alternative rejected:** Reimplementing the three skills inside the entry-point skill.
 **Led by:** Freddy
+
+## 2026-11-29 - Align transfer-flow with the reviewed handoff workflow
+**What:** Translate `transfer-flow` to English, route corrections and PR questions through prepare Update mode and quiz revision, and include the PR clarification loop. Following #55, require giver-side review after Generate and before the first handoff PR, without a `READY FOR HUMAN REVIEW` gate or repeat review before Take. Update installation and the Skill Index for all four skills. This supersedes the review-before-Take gate in the initial 2026-11-27 entry above.
+**Why:** #48's review identified stale manual-edit steps after #50, missing installation and workflow documentation, and a review gate whose chat-only result cannot transfer to the receiver and may expose the answer key.
+**Alternative rejected:** Requiring the receiver to recover or rerun giver-side review before Take; regenerating the handoff for corrections; duplicating the child skills' detailed rules in the entry point.
+**Led by:** Freddy
