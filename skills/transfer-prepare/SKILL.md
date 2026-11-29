@@ -12,7 +12,7 @@ Help the giver hand off both Why (decisions and their reasons) and What (complet
 ## Inputs
 
 - Target project: Use the directory specified by the user. Otherwise, inspect the current working directory to identify the target project. If the target is unclear, ask the user rather than assuming that the Git repository root is the target project.
-- Handoff scope: The part of the target project being handed off. Supported choices are **Overall (entire project)**, a specific task/feature, a specific branch/commit, or specific files/directories. A chosen branch/commit also identifies the version to inspect. Use a scope explicitly provided by the giver without asking again. If no scope is specified, offer these choices once rather than assuming a single feature or choosing Overall automatically.
+- Handoff scope: The part of the target project being handed off. Supported choices are **Overall (entire project)**, a specific task/feature, a specific branch/commit, or specific files/directories. A chosen branch/commit also identifies the version to inspect. Use the scope when the giver states it or when the request makes it clear (e.g., "hand off the data loader" means the data-loader feature). Only ask the giver to choose when the scope remains ambiguous; do not silently default to Overall or another scope.
 - Giver and receiver: Use the identities explicitly provided by the user. If either is missing, write `Unknown`; do not infer identities from Git authorship. If the user says a participant has not been decided, retain `Unknown` without asking for a name again.
 - Additional materials: Project documents, source code, or other relevant materials not stored in Git.
 - Chat history, meeting notes, and the giver's own notes: `.txt` or `.md` files provided by the giver, when available.
@@ -28,14 +28,14 @@ Determine which **handoff scope** the giver wants:
 3. **Specific branch/commit:** Hand off the work represented by a selected Git branch or commit.
 4. **Specific files/directories:** Hand off work related to selected paths.
 
-- If the giver has already specified a scope (including "overall", "all", or "entire project"), use it directly without asking again.
-- If the scope is not specified and cannot be determined clearly from the request, present the four choices above and ask the giver to select one before drafting. Do not silently default to Overall or to a specific feature.
-- Do not interrupt drafting to ask for missing participant identities or decision reasons. Once the scope is chosen, use the available evidence and gather remaining handoff-relevant questions into one consolidated set after the draft.
+- If the giver states a scope or the request clearly identifies one (including "overall", "all", "entire project", or a named feature), use it without asking again.
+- If the scope remains ambiguous, present the four choices above and ask the giver **once before drafting**. Scope is the only handoff-detail question that must be answered before drafting because it determines what to inspect. Do not guess a default.
+- After the scope is established, do not interrupt drafting for missing participant identities, decision reasons, or other handoff details. Gather remaining handoff-relevant questions into one consolidated set after presenting the draft. Do not label the selected scope provisional or ask the giver to reconfirm it.
 
 ### 2. Inspect the project and materials
 Start with the project directory structure and README. Then inspect documents, source code, Git history, and additional materials relevant to the chosen handoff scope.
 
-- For **Overall**, inspect the project's major components and relevant evidence across the target project at the primary version. Cover high-level decisions, work status, known issues, and next steps across components. Skip generated/vendor files and duplicate or unrelated noise. If the project is too large to inspect fully, state what was and was not inspected; do not call the result comprehensive without sufficient coverage.
+- For **Overall**, inspect the project's major components and relevant evidence across the target project at the primary version. Include only decisions, status, blockers, dependencies, and next steps that the receiver needs to understand or continue the work. Prioritize actionable project-wide context; do **not** copy every entry from the decision log, every commit, or every document. Point to the source decision log or documents for further details (e.g., `docs/DECISIONS.md` when present). Cover the major components without burying important next steps in history. Skip generated/vendor files and duplicate or unrelated noise. If the project is too large to inspect fully, state what was and was not inspected; do not call the result comprehensive without sufficient coverage.
 - For a specific task, branch/commit, or path scope, focus on the selected work and any dependencies needed to make the handoff understandable.
 - Include only messages and commits relevant to the chosen scope; do not copy unrelated discussion or changes into the draft.
 - Record sources for factual claims using the shared template's source formats.
@@ -50,12 +50,12 @@ Start with the project directory structure and README. Then inspect documents, s
 - If sources conflict, preserve each claim with its source for the giver to clarify.
 
 ### 3. Draft the handoff document
-Read `../HANDOFF_TEMPLATE.md`, relative to this skill directory.
+Read the shared template at `skills/HANDOFF_TEMPLATE.md` **relative to the target project root**. Do not use `../HANDOFF_TEMPLATE.md`, which may fail when this skill is installed under `.claude/skills/`. If the template is missing, report the problem instead of inventing a replacement format.
 
 - Save the draft as `handoffs/YYYY-MM-DD-<topic>.md` under the target project directory.
 - Preserve the template's section names and source formats. Fill in the header and the decisions, completed work, current status, and next steps from the available evidence.
 - In Next Steps, distinguish source-backed remaining tasks from your own recommendations. Cite the source for established tasks. Include a recommendation only when it directly helps the handoff and label it "Suggested, not agreed"; do not present general repository cleanup or process improvements as assigned work.
-- In the template's Scope field, state the chosen handoff scope explicitly (for example, `Overall (entire project)` or `Feature: login`) and record the inspected version and treatment of uncommitted changes in Scope or Current Status without adding template sections. If Overall is selected, summarize project-wide status by major component rather than describing only one feature. Clearly label any provisional scope and keep missing participant identities as `Unknown`.
+- In the template's Scope field, state the established handoff scope explicitly (for example, `Overall (entire project)` or `Feature: login`) and record the inspected version and treatment of uncommitted changes in Scope or Current Status without adding template sections. If Overall is selected, summarize the relevant project-wide status by major component, prioritizing what the receiver needs to continue; cite the decision log for additional historical details instead of repeating it. Keep missing participant identities as `Unknown`.
 - Add missing or conflicting information to Open Questions using the template's unchecked items. Include each conflicting claim and its source.
 - Keep questions focused on gaps that affect understanding, continuation, or verification of the handed-off work. Group related gaps, omit questions already answered by the request, and do not turn every undocumented alternative or incidental difference into a question.
 - Leave `Corrected by` and `Confirmed by` as `Pending`. Leave the Quiz section pending for `transfer-quiz`.
@@ -64,7 +64,7 @@ Read `../HANDOFF_TEMPLATE.md`, relative to this skill directory.
 
 - Check that the draft follows the shared template and that factual claims cite their sources.
 - Cross-check claims against the available materials, including the giver's statements. Keep unresolved conflicts in Open Questions rather than changing the draft merely to agree with the giver.
-- Present the draft's location, then ask the outstanding handoff-relevant questions together in one message. Reuse the Open Questions identifiers and avoid duplicate questions. Ask for missing identities only if the user has not already said they are undecided, and ask for scope confirmation only if the scope is provisional. Ask the giver to review the draft, correct errors, and supply missing information; leave unanswered items unresolved rather than repeatedly prompting during the initial draft.
+- Present the draft's location, then ask the outstanding handoff-relevant questions together in one message. Reuse the Open Questions identifiers and avoid duplicate questions. Ask for missing identities only if the user has not already said they are undecided; do not ask for the already-established scope again. Ask the giver to review the draft, correct errors, and supply missing information; leave unanswered items unresolved rather than repeatedly prompting during the initial draft.
 - Explain the next step: after the giver corrects the draft, suggest running `transfer-quiz` to generate the quiz before opening a handoff PR for the receiver to review. Do not generate the quiz or open the PR yourself.
 
 ## Safety Rules

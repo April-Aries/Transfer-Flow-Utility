@@ -105,4 +105,5 @@ Why: The course requires every team member be code steward at least twice accros
 ## 2026-11-27 - Add Overall handoff scope to transfer-prepare
 **What:** Updated `skills/transfer-prepare/SKILL.md` to support an Overall (entire project) handoff scope, in addition to specific tasks, features, branches, commits, or files. The skill now lets the giver choose a scope when it is unclear and skips unnecessary questions when the scope is already specified. Overall mode covers the project's major components, decisions, work status, and next steps while keeping Git version information separate.
 **Why:** The previous design focused on handing off specific parts of a project, but users may also need to transfer the entire project context. Adding an Overall option improves flexibility and user experience while preventing confusion between the handoff scope and Git branches.
+**Alternative rejected**: Limiting handoffs to specific tasks or files. Treating Overall as a Git scope that automatically combines all branches, which could incorrectly present unmerged work as completed.
 **Led by:** Che-Wei
