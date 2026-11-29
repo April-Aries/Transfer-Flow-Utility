@@ -153,6 +153,7 @@ Use 'NEEDS VERIFICATION' when important review checks remain incomplete.
 Note:
 - If no issues are found, state that no issues were identified within the reviewed scope. Do not claim that the handoff is guaranteed to be correct.
 - Notify the giver to review and correct the findings. The giver decides which findings to fix. A status other than `READY FOR HUMAN REVIEW` does not stop the giver from opening the handoff PR.
+- If fixing review findings changes information covered by the Quiz, tell the giver to run `transfer-quiz` again to revise the affected questions before opening the PR.
 
 ## Safety and authorization boundaries
 

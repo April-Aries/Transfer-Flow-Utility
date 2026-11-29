@@ -92,7 +92,7 @@ The giver decides what the right answers are. Check your draft answer key agains
    - The document does not say what the giver meant: ask the giver to add it to the document, as in G4.
 3. Show the giver the full quiz: questions, topics, options, answer key, and sources. Ask: Is this point really important? Is anything important missing? The giver may change, add, or remove questions. Check every changed or new question with steps 1 and 2 again. The giver's version is final, as long as it still follows G2 and G3. If a change leaves fewer than two questions, or no question on the Why or the What, tell the giver and ask how to fix it.
 4. Only after the giver approves, replace the content of the Quiz section with the quiz, using the format in [Quiz format](#quiz-format). Do not change any other section of the document.
-5. Tell the giver the next step. If the handoff PR is not open yet, tell the giver to run `transfer-review` and fix the findings they agree with, then commit, push, and open the PR. If the PR is already open, tell the giver to commit and push the change to it. Do not commit, push, or run `transfer-review` unless the giver asks you to.
+5. Tell the giver the next step. If the handoff PR is not open yet, tell the giver to run `transfer-review` and fix the findings they agree with. If the fixes change information covered by the quiz, the giver runs `transfer-quiz` again to revise the affected questions (G6). Then the giver commits, pushes, and opens the PR. If the PR is already open, tell the giver to commit and push the change to it. Do not commit, push, or run `transfer-review` unless the giver asks you to.
 
 ### G6. Revise an existing quiz
 
@@ -101,7 +101,8 @@ Run this when the giver has changed the document, for example after a receiver's
 1. Find which questions are affected by the change. Look at the latest **Quiz result** in the Review Record section to see which questions were sent back to the giver.
 2. Rewrite only the affected questions, and add new questions only if the change added an important new point. Keep the total between 2 and 5, with at least one question on the Why and one on the What.
 3. Increase the quiz revision number by one, and set the `Revision` of each changed or new question to the new number. Do not change the revision of untouched questions.
-4. Review with the giver and write, as in G5.
+4. Review with the giver and write, as in G5 steps 1-4.
+5. Tell the giver the next step. If the handoff PR is not open yet and the giver has already run `transfer-review`, tell the giver to commit, push, and open the PR, without running `transfer-review` again. Otherwise, follow G5 step 5.
 
 ## Take mode (receiver)
 

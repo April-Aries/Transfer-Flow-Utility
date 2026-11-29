@@ -109,7 +109,7 @@ Why: The course requires every team member be code steward at least twice accros
 **Led by:** Eric
 
 ## 2026-11-29 - Require the giver to run transfer-review before opening the handoff PR
-**What:** The giver runs `transfer-review` after the quiz is written and before opening the handoff PR, and decides which findings to fix. A `READY FOR HUMAN REVIEW` status is not required. (#55)
+**What:** The giver runs `transfer-review` after the quiz is written and before opening the handoff PR, and decides which findings to fix. A `READY FOR HUMAN REVIEW` status is not required. If a fix changes what the quiz covers, the giver revises the affected questions before opening the PR. (#55)
 **Why:** The docs disagreed on whether the review was optional and who runs it. The skill reads the answer key and reports only in the chat, so it fits the giver before the PR, not the receiver before Take.
 **Alternative rejected:** Keeping it optional (easy to skip). Requiring `READY FOR HUMAN REVIEW` (open Open Questions and items that cannot be verified would block the PR).
 **Led by:** Eric
