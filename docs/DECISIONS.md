@@ -95,8 +95,65 @@ Why: The course requires every team member be code steward at least twice accros
 - Several open PRs add an entry at the end of this file, so check after each merge that every entry is complete.
 **Led by:** Eric
 
+## 2026-11-23 - Check existing issues and PRs before starting work
+**What:** Before starting any task, check both the open and closed issues and PRs to see whether someone has already started or finished the same work. If the work is already in progress, coordinate with that person instead of starting a separate version. If not, open an issue (or use the existing one), assign it to yourself before starting, and link it from the PR.
+**Why:** #16 (Che-Wei) and #20 (Freddy) both implemented `skills/transfer-prepare/SKILL.md` without knowing about each other. Issue #12 had no assignee, and #19 was opened after #16, so neither of them could see the overlap. #20 then had to be reworked into an improvement of the merged file.
+**Alternative rejected:** Coordinating only in the group chat (messages are easy to miss and leave no record in the repo).
+**Led by:** Eric
+
 ## 2026-11-24 - Revise test cases
 **What:** The new test cases cover 3 skills (`transfer-prepare`, `transfer-quiz`, `transfer-review`), each with 3 types (functionality, integration, security). The testing pipeline changed from autonomous pipeline to AI-human collaboration.
 **Why:** The first version tests the failure cases on different test cases and lack of integration tests. Additionally, the tests are difficult to run by a fixed algorithm. A better way is asking the AI to evaluate by itself, then human verify as the second check.
 **Led by:** Luke
 
+## 2026-11-26 - Install the skills by copying them into the project
+**What:** Users copy the whole `skills/` folder to the root of their project, then copy the three skill folders to `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex), and commit them so the giver and the receiver both have them. In this repository, those copies are ignored by Git, so `skills/` stays the only source.
+**Why:** Claude Code and Codex load skills only from those folders, and the skills read `skills/HANDOFF_TEMPLATE.md` from the project root, so both copies are needed. Copying works the same on Windows, macOS, and Linux and needs no change to the skills.
+**Alternative rejected:** Asking the agent to read `skills/<name>/SKILL.md` without installing (the skills are not triggered automatically and cannot be called by name). Committing symlinks from `.claude/skills/` to `skills/` (Windows does not create symlinks by default, and it does not help other projects).
+**Led by:** Eric
+
+## 2026-11-26 - One CLAUDE.md for all agents, and a prompt card per skill
+**What:** `CLAUDE.md` holds the project instructions for agents and new engineers: what the project is, the rules every skill must keep, how to change a skill, and the team workflow. `AGENTS.md` only tells Codex to read `CLAUDE.md`. `docs/PROMPT_CARD.md` summarizes, for each skill, its purpose, input, output, what it is told to do, and where humans stay in control. Known failure modes will be added after the test runs in #38.
+**Why:** CP2 asks for documentation that lets a new engineer see what the AI does, what it was told to do, and how it fails. The team uses both Claude Code and Codex, and one shared file cannot drift apart the way two copies can. The card points to each `SKILL.md` instead of repeating it, so the prompt stays the single source.
+**Alternative rejected:** Separate `CLAUDE.md` and `AGENTS.md` with the same content (two copies to keep in sync). Writing the failure modes now (they would be guesses until the test cases have run).
+**Led by:** Eric
+
+## 2026-11-27 - Add Overall handoff scope to transfer-prepare
+**What:** Updated `skills/transfer-prepare/SKILL.md` to support an Overall (entire project) handoff scope, in addition to specific tasks, features, branches, commits, or files. The skill now lets the giver choose a scope when it is unclear and skips unnecessary questions when the scope is already specified. Overall mode covers the project's major components, decisions, work status, and next steps while keeping Git version information separate.
+**Why:** The previous design focused on handing off specific parts of a project, but users may also need to transfer the entire project context. Adding an Overall option improves flexibility and user experience while preventing confusion between the handoff scope and Git branches.
+**Alternative rejected**: Limiting handoffs to specific tasks or files. Treating Overall as a Git scope that automatically combines all branches, which could incorrectly present unmerged work as completed.
+**Led by:** Che-Wei
+
+## 2026-11-27 - Update the existing handoff document instead of regenerating it
+**What:** `transfer-prepare` first looks for an existing handoff document for the handoff. If it finds one, it runs in Update mode: it collects the giver's corrections, the unchecked Open Questions, and the receiver's unanswered comments on the handoff PR (read with `gh`, or pasted by the giver), looks for answers in the sources, asks the giver about the rest in one message, and edits only the affected parts of the same document after the giver approves every change. It drafts replies to the PR comments and posts them only after the giver confirms them and has pushed the update. Update mode is used both before the PR (correcting the draft) and after it (answering the receiver).
+**Why:** In the walking skeleton session (#45), the giver had no skill for writing answers back. Running `transfer-prepare` again would regenerate the draft or stop because the file exists. Regenerating loses the giver's corrections, changes text that the receiver already read, and forces the quiz to be rewritten instead of revised. Editing the same document keeps the PR diff readable, so the receiver can see what changed.
+**Alternative rejected:** A separate update skill (it would repeat the source and safety rules of `transfer-prepare`). Leaving updates to the giver by hand (answers lose their sources and Open Questions are not checked off consistently). Asking the user for the mode every time (an extra question when the existing document already shows it).
+**Led by:** Eric
+
+## 2026-11-28 - Code steward: Assign remaining PRs to review in CP2
+**What:** Summarize PR review assignments for #32 through #54.
+**Why:** In 2026-11-21 iteration, Luke mentioned everyone becomes code steward for 2 consecutive PRs, then iterate to the next one. But several issues below raised. This entry tries to summarize how the code steward iteration runs until now, then assign the remaining PRs to corresponding reviewer.
+  1. Sometimes the code steward is the developer, who cannot review his own PR.
+  2. Members forgot to record who is the next code steward in DECISIONS.md
+  3. Members needed more time to review the PR, but blocked the later PRs.
+**Handoff notes:**
+
+| PR | Developer | Reviewer | Note |
+| :--: | :-- | :-- | :-- |
+| #32 | Eric | Che-Wei |  |
+| #33 | Eric | Che-Wei |  |
+| #34 | Che-Wei | Luke |  |
+| #36 | Eric | Freddy | Code steward changed |
+| #37 | Luke | Freddy |  |
+| #39 | Eric | Che-Wei |  |
+| #42 | Eric | Che-Wei |  |
+| #43 | Eric | Luke |  |
+| #48 | Freddy | Eric |  |
+| #50 | Eric | Luke | Eric is the author; Luke reviews #50, and Eric reviews #48. |
+| #52 | Che-Wei |  | closed |
+| #53 | Che-Wei | Eric |  |
+| #54 | Luke | Freddy | This entry |
+
+After #53, the next code steward is Freddy.
+
+**Led by:** Luke
