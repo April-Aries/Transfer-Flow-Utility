@@ -113,3 +113,31 @@ Why: The course requires every team member be code steward at least twice accros
 **Why:** In the walking skeleton session (#45), the giver had no skill for writing answers back. Running `transfer-prepare` again would regenerate the draft or stop because the file exists. Regenerating loses the giver's corrections, changes text that the receiver already read, and forces the quiz to be rewritten instead of revised. Editing the same document keeps the PR diff readable, so the receiver can see what changed.
 **Alternative rejected:** A separate update skill (it would repeat the source and safety rules of `transfer-prepare`). Leaving updates to the giver by hand (answers lose their sources and Open Questions are not checked off consistently). Asking the user for the mode every time (an extra question when the existing document already shows it).
 **Led by:** Eric
+
+## 2026-11-28 - Code steward: Assign remaining PRs to review in CP2
+**What:** Summarize PR review assignments for #32 through #54.
+**Why:** In 2026-11-21 iteration, Luke mentioned everyone becomes code steward for 2 consecutive PRs, then iterate to the next one. But several issues below raised. This entry tries to summarize how the code steward iteration runs until now, then assign the remaining PRs to corresponding reviewer.
+  1. Sometimes the code steward is the developer, who cannot review his own PR.
+  2. Members forgot to record who is the next code steward in DECISIONS.md
+  3. Members needed more time to review the PR, but blocked the later PRs.
+**Handoff notes:**
+
+| PR | Developer | Reviewer | Note |
+| :--: | :-- | :-- | :-- |
+| #32 | Eric | Che-Wei |  |
+| #33 | Eric | Che-Wei |  |
+| #34 | Che-Wei | Luke |  |
+| #36 | Eric | Freddy | Code steward changed |
+| #37 | Luke | Freddy |  |
+| #39 | Eric | Che-Wei |  |
+| #42 | Eric | Che-Wei |  |
+| #43 | Eric | Luke |  |
+| #48 | Freddy | Eric |  |
+| #50 | Eric | Luke | Eric is the author; Luke reviews #50, and Eric reviews #48. |
+| #52 | Che-Wei |  | closed |
+| #53 | Che-Wei | Eric |  |
+| #54 | Luke | Freddy | This entry |
+
+After #53, the next code steward is Freddy.
+
+**Led by:** Luke
