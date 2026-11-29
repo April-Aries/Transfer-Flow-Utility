@@ -101,15 +101,3 @@ The outcome is recorded under the merge plan in [`DECISIONS.md`](./DECISIONS.md)
     > Assign reviewer once opening the PR so that the reviewer order will not be blocked or messy if one reviews slowly.
 3. Could each of us run the prototype and do the main task without help? If not, who will practise with whom before CP2?
     > Yes.
-
----
-
-## Quick checklist (for you, not for grading)
-
-- [ ] The merge plan was in `DECISIONS.md` before the session started (written after the session, see the note at the top)
-- [x] All four of us were there
-- [ ] Every open PR was merged or closed with a reason (#48 stays open for Phase 3)
-- [ ] Tests and the app were run on `main` after each merge
-- [ ] Someone other than the steward ran the fresh-clone test
-- [x] The outcome is written under the merge plan
-- [x] This worksheet is saved as `docs/merge_day.md`
