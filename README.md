@@ -26,7 +26,7 @@ Two people take part: the **giver**, who hands off the work, and the **receiver*
 | 7 | Receiver | The receiver takes the quiz. The agent explains wrong answers or drafts PR comments for unclear points, posting them only after the receiver confirms | `transfer-quiz` (Take mode) |
 | 8 | Receiver | When the quiz has passed, the receiver approves the PR | (by hand) |
 
-The full list of skills is in the [Skill Index](./skills/SKILL_INDEX.md), and the document format is in [`skills/HANDOFF_TEMPLATE.md`](./skills/HANDOFF_TEMPLATE.md).
+To run every step from one entry point, use `transfer-flow` (see [Complete workflow](#complete-workflow)). The full list of skills is in the [Skill Index](./skills/SKILL_INDEX.md), and the document format is in [`skills/HANDOFF_TEMPLATE.md`](./skills/HANDOFF_TEMPLATE.md).
 
 ## Human-AI Boundary
 
@@ -44,7 +44,7 @@ The giver and the receiver both need the skills, so install them once in the tea
 
 1. Clone this repository next to your project, for example to `../Transfer-Flow-Utility`.
 2. In the root of your project, copy the `skills/` folder. The skills read `skills/HANDOFF_TEMPLATE.md` at this path, so keep the folder at the repository root.
-3. Copy the three skill folders to where your agent loads skills from: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex. Copy to both if your team uses both.
+3. Copy all four skill folders (`transfer-flow`, `transfer-prepare`, `transfer-quiz`, and `transfer-review`) together to where your agent loads skills from: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex. Copy to both if your team uses both.
 4. Commit the copied folders.
 
 macOS or Linux:
@@ -53,8 +53,8 @@ macOS or Linux:
 TFU=../Transfer-Flow-Utility
 cp -r "$TFU/skills" .
 mkdir -p .claude/skills .agents/skills
-cp -r skills/transfer-prepare skills/transfer-quiz skills/transfer-review .claude/skills/
-cp -r skills/transfer-prepare skills/transfer-quiz skills/transfer-review .agents/skills/
+cp -r skills/transfer-flow skills/transfer-prepare skills/transfer-quiz skills/transfer-review .claude/skills/
+cp -r skills/transfer-flow skills/transfer-prepare skills/transfer-quiz skills/transfer-review .agents/skills/
 ```
 
 Windows (PowerShell):
@@ -63,19 +63,29 @@ Windows (PowerShell):
 $TFU = "..\Transfer-Flow-Utility"
 Copy-Item -Recurse "$TFU\skills" .
 New-Item -ItemType Directory -Force .claude\skills, .agents\skills | Out-Null
-Copy-Item -Recurse skills\transfer-prepare, skills\transfer-quiz, skills\transfer-review .claude\skills\
-Copy-Item -Recurse skills\transfer-prepare, skills\transfer-quiz, skills\transfer-review .agents\skills\
+Copy-Item -Recurse skills\transfer-flow, skills\transfer-prepare, skills\transfer-quiz, skills\transfer-review .claude\skills\
+Copy-Item -Recurse skills\transfer-flow, skills\transfer-prepare, skills\transfer-quiz, skills\transfer-review .agents\skills\
 ```
 
 To update the skills later, delete the old copies first, then copy again. Otherwise the new folders are copied inside the old ones.
 
-To check the install, start a new session of your agent in the project root and ask "Which transfer skills are available?". It should list `transfer-prepare`, `transfer-quiz`, and `transfer-review`.
+To check the install, start a new session of your agent in the project root and ask "Which transfer skills are available?". It should list `transfer-flow`, `transfer-prepare`, `transfer-quiz`, and `transfer-review`.
 
 **To try the skills in this repository**, for example to run the tests, skip step 2 and copy only the skill folders (step 3). The copies in `.claude/skills/` and `.agents/skills/` are ignored by Git here, so `skills/` stays the only source.
 
 ## Usage
 
 Start the agent in the root of the project. In Claude Code, call a skill with `/transfer-prepare`. In Codex, mention it with `$transfer-prepare`. You can also describe the task in plain words, for example "prepare a handoff for the data loader", and the agent picks the skill.
+
+### Complete workflow
+
+In Claude Code, start with `/transfer-flow Hand off the data loader work to Alice. Chat log: notes/chat-2026-11.txt.` In Codex, use `$transfer-flow` with the same request.
+
+Answer the giver's questions, confirm document updates, and answer and approve the quiz when prompted. The flow runs the giver review before asking you to open the first PR. You still commit, push, and open the PR yourself.
+
+To resume, name the handoff file or PR and what happened, for example "Resume transfer-flow for handoffs/2026-11-29-data-loader.md; I am the giver and Alice has posted questions on the PR." The flow routes corrections through prepare Update mode and quiz revision. In the receiver's session, resume after reading and discussing the PR to take the quiz. Giver-side review findings and the answer key should not be copied into the receiver's session before answering.
+
+You can also run individual stages as below.
 
 ### Giver
 
@@ -110,15 +120,18 @@ Start the agent in the root of the project. In Claude Code, call a skill with `/
 │   ├── EVALUATION_PLAN.md
 │   └── PROJECT_OVERVIEW.md
 ├── README.md
-└── skills                        # Source of the skills
-    ├── HANDOFF_TEMPLATE.md       # Shared handoff document format
-    ├── SKILL_INDEX.md            # What each skill does and when to use it
-    ├── transfer-prepare
-    │   └── SKILL.md
-    ├── transfer-quiz
-    │   └── SKILL.md
-    └── transfer-review
-        └── SKILL.md
+├── skills                        # Source of the skills
+│   ├── HANDOFF_TEMPLATE.md       # Shared handoff document format
+│   ├── SKILL_INDEX.md            # What each skill does and when to use it
+│   ├── transfer-flow             # Entry point for the complete workflow
+│   │   └── SKILL.md
+│   ├── transfer-prepare
+│   │   └── SKILL.md
+│   ├── transfer-quiz
+│   │   └── SKILL.md
+│   └── transfer-review
+│       └── SKILL.md
+└── tests                         # Test cases and programs
 ```
 
 ## Project Documents
