@@ -170,3 +170,9 @@ After #53, the next code steward is Freddy.
 **Alternative rejected:** Merging `cp2-deliverables` into `main` before #48 and #57 (`main` would miss part of the CP2 work).
 **Led by:** Eric
 **Outcome (2026-11-29):** Merged #53, #54, #37, #56, and #57 into `cp2-deliverables`, and opened #58 to merge it into `main`. #58 and this worksheet wait for a teammate's approval, which `main` requires. #48 was not merged: it still had changes requested and conflicts at the CP2 deadline, so it stays open for Phase 3 (#47). All conflicts were in this file, plus `skills/transfer-prepare/SKILL.md` in #53, and each author resolved them by merging `cp2-deliverables` into the branch; #54 lost entries in that merge and restored them in `0b29160`. No fresh-clone test was done after the merges, and the tests were not rerun; Luke's earlier run had 35 pass and 3 fail. Left for after CP2: #48, a fresh-clone test of `main`, and rerunning the tests.
+
+## 2026-12-01 - The receiver confirms a handoff by approving the PR
+**What:** Remove `Confirmed by` from the Review Record of the handoff template. The receiver's PR approval is the confirmation, and the Quiz results record who took the quiz and whether it passed.
+**Why:** No skill or document said who fills in `Confirmed by`, so it stayed `Pending` even in approved handoffs, and a second record of the approval could disagree with the PR.
+**Alternative rejected:** Having the receiver fill it in before approving (the same confirmation done twice).
+**Led by:** Eric

@@ -75,7 +75,7 @@ Read `skills/HANDOFF_TEMPLATE.md` at the root of the target project.
 - In the template's Scope field, state the established handoff scope explicitly (e.g., `Overall (entire project)` or `Feature: data loader`). Record the inspected version and treatment of uncommitted changes in Scope or Current Status without adding template sections. For Overall, summarize project-wide status by major component, prioritizing what the receiver needs to continue; cite the decision log for additional history instead of copying it. Keep missing participant identities as `Unknown`.
 - Add missing or conflicting information to Open Questions using the template's unchecked items. Include each conflicting claim and its source.
 - Keep questions focused on gaps that affect understanding, continuation, or verification of the handed-off work. Group related gaps, omit questions already answered by the request, and do not turn every undocumented alternative or incidental difference into a question.
-- Leave `Corrected by` and `Confirmed by` as `Pending`. Leave the Quiz section pending for `transfer-quiz`.
+- Leave `Corrected by` as `Pending`. Leave the Quiz section pending for `transfer-quiz`.
 
 ### C4. Check and present the draft
 
@@ -108,7 +108,7 @@ Read the document and `skills/HANDOFF_TEMPLATE.md` at the root of the target pro
 - When the giver says an item is wrong, replace it. Do not keep the wrong version next to the correction. When the correction conflicts with a source, keep each claim with its source as an Open Question, as in [C4](#c4-check-and-present-the-draft).
 - A receiver's question that the giver cannot answer yet becomes a new unchecked Open Question that links to the comment.
 - When an answer relies on a newer commit than the version recorded in Scope or Current Status, update the recorded version.
-- Do not edit the Quiz section or the Quiz results in Review Record. Do not change `Confirmed by`.
+- Do not edit the Quiz section or the Quiz results in Review Record.
 - Before writing, show the giver every change, section by section, as the text before and after. Write the changes only after the giver confirms. Then set `Corrected by` to the giver.
 
 ### U4. Reply to the receiver and present the next step

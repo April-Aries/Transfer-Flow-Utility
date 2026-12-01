@@ -133,7 +133,7 @@ A Markdown handoff document saved in the repository, for example `handoffs/2026-
 - **Current status:** what state the work is in, including known issues
 - **Next steps:** what remains and what the receiver should do first
 - **Open questions:** information the AI could not find in the inputs, marked for the giver to fill in instead of guessed
-- **Review record:** who corrected the draft and who confirmed it
+- **Review record:** who corrected the draft, and the receiver's quiz results. The receiver confirms the handoff by approving the PR
 - **Quiz:** key questions on the What and the Why of the work, so the receiver can check whether they really understand the handoff.
 
 Each item links to its source, such as a commit, a PR, or a quoted message, so that reviewers can check it against the original.
