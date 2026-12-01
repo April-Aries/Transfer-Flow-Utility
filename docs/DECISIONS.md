@@ -176,3 +176,9 @@ After #53, the next code steward is Freddy.
 **Why:** No skill or document said who fills in `Confirmed by`, so it stayed `Pending` even in approved handoffs, and a second record of the approval could disagree with the PR.
 **Alternative rejected:** Having the receiver fill it in before approving (the same confirmation done twice).
 **Led by:** Eric
+
+## 2026-12-01 - Any teammate can merge an approved PR
+**What:** A PR can be merged by any teammate once a teammate other than the author has approved it, not only by the current code steward. The steward rotation stays.
+**Why:** Approved PRs waited for the steward to merge them (2026-11-28 entry), and in practice several teammates already merged PRs.
+**Alternative rejected:** Keeping steward-only merges.
+**Led by:** Eric
