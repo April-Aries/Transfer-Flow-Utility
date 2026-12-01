@@ -1,6 +1,6 @@
 ---
 name: transfer-flow
-description: Coordinate transfer-prepare, transfer-quiz, and transfer-review when a giver or receiver starts or resumes the complete handoff workflow. Use the individual skill when the request covers only one stage.
+description: Run the whole handoff from one entry point. Start or resume a handoff as the giver or the receiver, and route each stage to transfer-prepare, transfer-quiz, or transfer-review in order. Use when the user wants to go through the complete handoff, or to continue one without knowing which stage comes next. For a single stage, use that stage's skill. Triggers include "start a handoff", "resume the handoff", "what is the next handoff step".
 ---
 
 # Transfer Flow
