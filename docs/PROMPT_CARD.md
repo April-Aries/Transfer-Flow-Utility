@@ -5,9 +5,30 @@ What the AI in Transfer Flow Utility does, what it is told to do, and where huma
 ## Overview
 
 - **Where the AI runs:** in the user's own Claude Code or Codex session, inside the team's repository. The project does not call a model API itself, so the model is whatever the user's agent uses.
-- **Prompts:** three skills, loaded by the agent when the user calls them or when the request matches their description. [`CLAUDE.md`](../CLAUDE.md) holds the rules that all skills share.
+- **Prompts:** three stage skills and one entry point, `transfer-flow`, that runs them in order. The agent loads a skill when the user calls it or when the request matches its description. [`CLAUDE.md`](../CLAUDE.md) holds the rules that all skills share.
 - **Shared format:** every skill reads and writes the handoff document defined in [`skills/HANDOFF_TEMPLATE.md`](../skills/HANDOFF_TEMPLATE.md).
 - **What the AI never does:** decide that a handoff is complete, commit, push, approve, or merge. It posts a PR comment only after the user confirms it.
+
+## `transfer-flow`
+
+Prompt: [`skills/transfer-flow/SKILL.md`](../skills/transfer-flow/SKILL.md)
+
+| | |
+|---|---|
+| **Purpose** | One entry point for the whole handoff, so the giver and the receiver do not have to know which skill to call at each step. |
+| **Run by** | The giver or the receiver, each in their own session, to start or resume the handoff. |
+| **Input** | The user's request and materials, the existing handoff document or PR when resuming, and the `SKILL.md` of each stage skill. |
+| **Output** | Nothing of its own. The stage skills write the document and post PR comments under their own rules. |
+
+**What it is told to do**
+
+- Read each stage skill's full instructions before running that stage, and leave the stage's rules, questions, and confirmations to that skill.
+- Run the stages in the order of the README: draft, correct with Update mode, generate the quiz, giver review before the first PR, the PR comment loop with Update mode and quiz revision, then Take.
+- When resuming, reuse the existing document and PR instead of drafting again, and ask only which stage or document to continue if that is unclear.
+- Do not treat a draft, a quiz, or a review as a finished handoff. Report an approval only when it can be verified on the PR.
+- Keep the answer key and the giver's review findings out of the receiver's session.
+
+**Human control points:** the same as in each stage skill. The flow grants no extra permissions, and the giver still commits, pushes, and opens the PR.
 
 ## `transfer-prepare`
 
