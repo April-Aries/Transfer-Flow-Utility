@@ -15,8 +15,8 @@ The skill has two modes:
 ## Step 0: Find the document and choose the mode
 
 1. Find the handoff document. Handoff documents live in `handoffs/` and are named like `handoffs/2026-11-02-training-pipeline.md`.
-   - If the user names a file or a PR, use it.
-   - Otherwise, list the handoff files changed on the current branch, for example with `git diff --name-only origin/<base>...HEAD -- handoffs/`. `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. If no changed file is found, list all files in `handoffs/` instead.
+   - If the user names a file, use it. If the user names a PR, use the handoff files that the PR changes (`gh pr view <n> --json files`).
+   - Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. If no file is found, list all files in `handoffs/` instead.
    - If exactly one file is found, tell the user which file you are using. If several are found, ask the user which one. If there are no handoff files at all, tell the user to create one first, for example with `transfer-prepare`, and stop.
 2. Read the whole document before doing anything else. Its structure follows `skills/HANDOFF_TEMPLATE.md`.
 3. Choose the mode. Use the user's request if it says whether they are the giver or the receiver. Otherwise, decide from the document:
@@ -30,7 +30,7 @@ The skill has two modes:
 
 The quiz tests the final content of the handoff, so the content must be settled first.
 
-- If the **Open Questions** section still has unresolved items (`- [ ]`), tell the giver which ones and ask them to answer those first. Continue only if the giver says the remaining items are not important for the receiver.
+- If the **Open Questions** section still has unresolved items (`- [ ]`), tell the giver which ones and ask them to answer those first, by hand or with `transfer-prepare`, which writes the answers into the same document (Update mode). Continue only if the giver says the remaining items are not important for the receiver.
 - If the Quiz section already has questions, instead of the `Pending` placeholder, this is a revision. Follow G6 instead of writing a new quiz from scratch.
 
 ### G2. Choose what to test
@@ -65,7 +65,7 @@ An easily confused point takes the topic of the section it comes from. If the an
 
 Rules for every question:
 
-- **Every answer must be supported by the document alone.** The receiver only has the document. If the correct answer depends on information that is not in the document, the document has a gap: tell the giver what is missing and ask them to add it to the document, instead of hiding the information in the answer key.
+- **Every answer must be supported by the document alone.** The receiver only has the document. If the correct answer depends on information that is not in the document, the document has a gap: tell the giver what is missing and ask them to add it to the document, by hand or with `transfer-prepare` (Update mode), instead of hiding the information in the answer key.
 - Every answer key entry cites its **source**: the section and item of the handoff document it comes from.
 - Ask about meaning, not wording. Do not copy sentences from the document into the question, so that the receiver cannot answer by matching words.
 

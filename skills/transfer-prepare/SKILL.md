@@ -23,7 +23,7 @@ Help the giver hand off both Why (decisions and their reasons) and What (complet
 Before anything else, look for an existing handoff document for this handoff:
 
 1. If the user names a handoff file, use it.
-2. Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. Keep only the files whose header matches the requested scope, giver, or receiver, when the request names them.
+2. Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. Keep only the files whose header matches the requested scope, giver, or receiver, when the request names them.
 
 Then choose the mode:
 
