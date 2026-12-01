@@ -170,3 +170,15 @@ After #53, the next code steward is Freddy.
 **Alternative rejected:** Merging `cp2-deliverables` into `main` before #48 and #57 (`main` would miss part of the CP2 work).
 **Led by:** Eric
 **Outcome (2026-11-29):** Merged #53, #54, #37, #56, and #57 into `cp2-deliverables`, and opened #58 to merge it into `main`. #58 and this worksheet wait for a teammate's approval, which `main` requires. #48 was not merged: it still had changes requested and conflicts at the CP2 deadline, so it stays open for Phase 3 (#47). All conflicts were in this file, plus `skills/transfer-prepare/SKILL.md` in #53, and each author resolved them by merging `cp2-deliverables` into the branch; #54 lost entries in that merge and restored them in `0b29160`. No fresh-clone test was done after the merges, and the tests were not rerun; Luke's earlier run had 35 pass and 3 fail. Left for after CP2: #48, a fresh-clone test of `main`, and rerunning the tests.
+
+## 2026-11-27 - Add a single entry point for the handoff workflow
+**What:** Add `transfer-flow` to coordinate `transfer-prepare`, `transfer-quiz`, and `transfer-review`, keeping detailed rules in each skill and requiring review before Take mode.
+**Why:** Users need one entry point to follow the handoff workflow without manually switching skills or duplicating their rules.
+**Alternative rejected:** Reimplementing the three skills inside the entry-point skill.
+**Led by:** Freddy
+
+## 2026-11-29 - Align transfer-flow with the reviewed handoff workflow
+**What:** Translate `transfer-flow` to English, route corrections and PR questions through prepare Update mode and quiz revision, and include the PR clarification loop. Following #55, require giver-side review after Generate and before the first handoff PR, without a `READY FOR HUMAN REVIEW` gate or repeat review before Take. Update installation and the Skill Index for all four skills. This supersedes the review-before-Take gate in the initial 2026-11-27 entry above.
+**Why:** #48's review identified stale manual-edit steps after #50, missing installation and workflow documentation, and a review gate whose chat-only result cannot transfer to the receiver and may expose the answer key.
+**Alternative rejected:** Requiring the receiver to recover or rerun giver-side review before Take; regenerating the handoff for corrections; duplicating the child skills' detailed rules in the entry point.
+**Led by:** Freddy
