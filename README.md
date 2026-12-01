@@ -36,7 +36,7 @@ AI drafts the handoff document, links sources, and flags missing information and
 
 - [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex)
 - Git, and a GitHub repository where the team works
-- [GitHub CLI](https://cli.github.com/) (`gh`), signed in. Optional: `transfer-quiz` uses it to find the PR base branch and to post PR comments. Without it, the agent gives you the comment text to post yourself.
+- [GitHub CLI](https://cli.github.com/) (`gh`), signed in. Optional: the skills use it to find the handoff PR and its base branch, `transfer-prepare` uses it to read the receiver's PR comments and post the giver's replies, and `transfer-quiz` uses it to post the receiver's comments. Without it, you paste the PR comments into the chat, and the agent gives you the text to post yourself.
 
 ## Install
 
