@@ -1,6 +1,6 @@
 ---
 name: transfer-quiz
-description: Check that the receiver of a handoff understands it the way the giver intended. Use in two cases. (1) The giver has finished a handoff document and wants to write its quiz: draft 2-5 questions with an answer key and add them to the document. (2) The receiver has read a handoff document and wants to take its quiz: give the questions, check the answers, explain mistakes until the receiver understands, send unclear parts back to the giver, and record the result. Triggers include "write the quiz", "generate handoff quiz", "take the quiz", "check my understanding of this handoff".
+description: Check that the receiver of a handoff understands it the way the giver intended. Use in three cases. (1) The giver has corrected a handoff document and wants to write its quiz. Draft 2-5 questions with an answer key, and add them after the giver answers and approves them. (2) The handoff document changed after the quiz was written. Revise only the affected questions. (3) The receiver has read the handoff document and wants to take its quiz. Give the questions, check the answers, explain mistakes until the receiver understands, send unclear parts back to the giver, and record the result. Triggers include "write the quiz", "generate handoff quiz", "revise the quiz", "take the quiz", "check my understanding of this handoff".
 ---
 
 # Transfer Quiz

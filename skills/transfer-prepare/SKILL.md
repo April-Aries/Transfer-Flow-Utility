@@ -1,6 +1,6 @@
 ---
 name: transfer-prepare
-description: Draft a source-backed handoff document covering both Why (decisions and reasons) and What (completed work, current status, next steps), or update an existing one with the giver's corrections and answers to the receiver's questions. Use when a giver wants to hand off project work to a teammate, or to revise the handoff document after feedback.
+description: Draft a source-backed handoff document that covers the Why (decisions and reasons) and the What (completed work, current status, next steps), and keep that same document up to date. Run by the giver in two cases. (1) To start a handoff, draft the document from chat logs, Git history, notes, and the giver's input, with Open Questions for anything missing. (2) To update it, write the giver's corrections and answers to Open Questions into the existing document, or answer the receiver's comments on the handoff PR and draft replies. Triggers include "prepare a handoff", "hand off <work> to <name>", "update the handoff", "answer the comments on the handoff PR".
 ---
 
 # Transfer Prepare
