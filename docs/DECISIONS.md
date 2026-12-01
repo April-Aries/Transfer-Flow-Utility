@@ -191,6 +191,7 @@ After #53, the next code steward is Freddy.
   | 2026-12-06 | 2026-12-10 | Eric | Freddy |
   | 2026-12-11 | 2026-12-15 | Freddy | Che-Wei |
   | 2026-12-16 | 2026-12-20 | Che-Wei | Luke |
-  | 2026-12-25 | 2026-12-30 | Luke | Eric |
+  | 2026-12-21 | 2026-12-25 | Luke | Eric |
+  | 2026-12-26 | 2026-12-30 | Eric | Freddy |
 **Why:** In CP2, we decided to iterate the code steward every 2 consecutive PRs. This approach led to 3 issues. (1) The code steward may be the developer. We didn't specify who should review the PR under such condition. (2) Opening a PR to assign the next code steward is redundant and occupies one PR slot. Namely, the code steward may only review 1 substantive PR. (3) Code steward may block the later reviews. In this entry, we assign code steward based on date instead of # of PR and propose alternative reviewer if the code steward is the developer or if the code steward blocks the PR too long. In this case, who to review which PR is clear.
 **Led-by:** Luke
