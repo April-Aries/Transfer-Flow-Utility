@@ -1,6 +1,6 @@
 # Transfer Flow Utility
 
-Transfer Flow Utility is a human-in-the-loop tool that helps members of small course project teams hand off work completely, including both the reasons behind decisions and the current state of the work.
+Transfer Flow Utility is a human-in-the-loop tool that helps members of small course project teams hand off work completely, including both the reasons behind decisions and the current state of the work. It is a set of agent skills that run in Claude Code or Codex, inside the team's repository.
 
 ## Problem
 
@@ -11,22 +11,28 @@ Small university course project teams often divide the work at the start and coo
 
 A handoff is complete only when both are transferred. See the [Project Overview](./docs/PROJECT_OVERVIEW.md) for interview evidence and details.
 
-## Approach
+## How It Works
 
-The tool is a set of agent skills, run through Codex or Claude Code in the team's repository. Use `transfer-flow` to coordinate the full workflow or run each stage separately:
+Two people take part: the **giver**, who hands off the work, and the **receiver**, who takes it over. The handoff is a Markdown document in `handoffs/`, reviewed in a pull request. The AI drafts and checks. The giver corrects the document, and the receiver decides when the handoff is complete.
 
-1. Draft a structured handoff document from chat history, Git history, notes, and the input of the person handing off.
-2. Cover decisions and their reasons, completed work, current status, and next steps, linking each item to its source and listing missing information as open questions.
-3. Apply the giver's approved corrections through prepare Update mode, generate and confirm the quiz, and run giver-side review before the giver opens the first PR.
-4. Resolve receiver comments through document updates and quiz revision. The receiver then takes the quiz, submits the result, and decides whether to approve the PR.
+| Step | Who | What happens | Skill |
+|---|---|---|---|
+| 1 | Giver | The agent drafts the handoff document from chat logs, Git history, notes, and the giver's input, and lists what it could not find as Open Questions | `transfer-prepare` |
+| 2 | Giver | The giver corrects the draft and answers the Open Questions. The agent writes them into the same document after the giver approves the changes | `transfer-prepare` (Update mode), or by hand |
+| 3 | Giver | The agent drafts 2-5 questions on the Why and the What. The giver answers them first, then approves the quiz | `transfer-quiz` (Generate mode) |
+| 4 | Giver | After the quiz is written and before opening the PR, the agent checks the document for missing sources, contradictions, and quiz problems. The giver decides which findings to fix. If a fix changes information covered by the quiz, the giver revises the affected questions | `transfer-review`, `transfer-quiz` (Generate mode, revision) |
+| 5 | Giver | The giver commits the document, pushes, and opens a PR with the receiver as reviewer | (by hand) |
+| 6 | Both | The receiver comments on unclear points in the PR. The agent reads the comments, writes the giver's answers into the same document, and drafts replies. The giver then revises the quiz. Repeat until nothing is unclear | `transfer-prepare` (Update mode), `transfer-quiz` (Generate mode, revision) |
+| 7 | Receiver | The receiver takes the quiz. The agent explains wrong answers or drafts PR comments for unclear points, posting them only after the receiver confirms | `transfer-quiz` (Take mode) |
+| 8 | Receiver | When the quiz has passed, the receiver approves the PR | (by hand) |
+
+To run every step from one entry point, use `transfer-flow` (see [Complete workflow](#complete-workflow)). The full list of skills is in the [Skill Index](./skills/SKILL_INDEX.md), and the document format is in [`skills/HANDOFF_TEMPLATE.md`](./skills/HANDOFF_TEMPLATE.md).
 
 ## Human-AI Boundary
 
-AI drafts the handoff document, links sources, and flags missing information and possible conflicts. Humans correct and complete the draft, resolve conflicts, and decide when a handoff is complete. See the [Draft Evaluation Plan](./docs/EVALUATION_PLAN.md) for the full boundary.
+AI drafts the handoff document, links sources, and flags missing information and possible conflicts. Humans correct and complete the draft, resolve conflicts, and decide when a handoff is complete. The skills never commit, push, approve, or merge, and they post a PR comment only after the user confirms it. See the [Draft Evaluation Plan](./docs/EVALUATION_PLAN.md) for the full boundary.
 
 ## Requirements
-
-The complete flow requires the prepare Update mode from #50 and follows the giver-review rule in #55. This branch does not include those dependency updates yet; integrate the reviewed stage skills before running the complete flow.
 
 - [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex)
 - Git, and a GitHub repository where the team works
@@ -93,7 +99,7 @@ You can also run individual stages as below.
    The draft is saved as `handoffs/YYYY-MM-DD-<topic>.md`. Export chat logs as `.txt` or `.md` files first, because the agent cannot read LINE or Discord directly.
 2. **Correct the draft.** Check every item against its source. Run `transfer-prepare` again and tell the agent what is wrong and the answers to the Open Questions. It finds the existing draft, shows you every change before writing it into the same file, and marks the answered Open Questions as `- [x]`. You can also edit the file by hand.
 3. **Write the quiz.** Run `transfer-quiz`. The agent shows the questions without the answers and asks you to answer them first. Where your answer differs from its draft, it fixes the answer key, rewrites the question, or asks you to add the missing information to the document. It writes the quiz only after you approve it.
-4. **Check the document.** After the quiz is written, run `transfer-review` before opening the first handoff PR. Decide how to handle each finding; a `READY FOR HUMAN REVIEW` status is not required. Review is not required again in the PR discussion loop or before Take.
+4. **Check the document.** After the quiz is written and before you open the PR, run `transfer-review` and fix the findings you agree with. You decide which findings to fix: you can open the PR without a `READY FOR HUMAN REVIEW` status. If fixing the findings changes information covered by the quiz, run `transfer-quiz` again to revise the affected questions before you open the PR. You do not need to run `transfer-review` again after revising the quiz or after the PR is open.
 5. **Open the PR.** Commit the document, push, and open a PR with the receiver as reviewer. The PR contains the quiz from the start.
 6. **Answer comments.** When the receiver comments, run `transfer-prepare`. It reads the receiver's comments on the PR (or the ones you paste), asks you what it cannot find in the sources, and updates the same document after you approve the changes. Then run `transfer-quiz` again so it revises only the affected questions, and commit and push. After you push, the agent posts the replies to the comments that you approved.
 
@@ -109,22 +115,22 @@ You can also run individual stages as below.
 .
 ├── CONTRIBUTORS.md               # All contributors to this project
 ├── docs                          # Documents
-│   ├── AI_USAGE_GUIDELINES.md
-│   ├── DECISIONS.md
-│   ├── EVALUATION_PLAN.md
-│   └── PROJECT_OVERVIEW.md
-├── examples                      # Example data for tests / demonstration
+│   ├── AI_USAGE_GUIDELINES.md
+│   ├── DECISIONS.md
+│   ├── EVALUATION_PLAN.md
+│   └── PROJECT_OVERVIEW.md
 ├── README.md
-├── skills                        # Source file: skills
-│   ├── transfer-flow              # Entry point for the complete workflow
+├── skills                        # Source of the skills
+│   ├── HANDOFF_TEMPLATE.md       # Shared handoff document format
+│   ├── SKILL_INDEX.md            # What each skill does and when to use it
+│   ├── transfer-flow             # Entry point for the complete workflow
 │   │   └── SKILL.md
-│   ├── SKILL_INDEX.md
-│   ├── transfer-prepare
-│   │   └── SKILL.md
-│   ├── transfer-quiz
-│   │   └── SKILL.md
-│   └── transfer-review
-│       └── SKILL.md
+│   ├── transfer-prepare
+│   │   └── SKILL.md
+│   ├── transfer-quiz
+│   │   └── SKILL.md
+│   └── transfer-review
+│       └── SKILL.md
 └── tests                         # Test cases and programs
 ```
 
