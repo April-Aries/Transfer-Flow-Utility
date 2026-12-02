@@ -184,14 +184,14 @@ After #53, the next code steward is Freddy.
 **Led by:** Freddy
 
 ## 2026-12-01 - Iterate code steward every 5 days
-**What:** Iterate the code steward every 5 days since 12/1 after PR #64. The next code steward serves as the alternative if the current code steward cannot review the PR. Namely, the iteration is listed as the following table. According to the Decision Process (Sec 1.1) listed in Project Overview, the PR should be reviewed within 24 hours. The code steward is treated as "cannot review the PR" if not reviewing within 24 hours. Luke will serve as the code steward from 12/1 to 12/5 since PR #62 and #64 are reviewed by Che-Wei and Luke should be the next one based on the iteration approach proposed in 11/21.
+**What:** Iterate the code steward every 5 days since 12/1 after PR #64. The next code steward serves as the alternative if the current code steward cannot review the PR. Namely, the iteration is listed as the following table. According to the Decision Process (Sec 1.1) listed in Project Overview, the PR should be reviewed within 24 hours. The code steward is treated as "cannot review the PR" if not reviewing within 24 hours. Che-Wei will serve as the code steward from 12/1 to 12/5 since PR #62 and #64 are reviewed by Che-Wei and Luke should be the next one based on the iteration approach proposed in 11/21, but Che-Wei said he'd like to be the first one and propose the following schedule. (https://github.com/April-Aries/Transfer-Flow-Utility/pull/66#issuecomment-7313860634)
   | From | To | Code steward | Alternative |
-  | :--: | :--: | :-- | :-- |
-  | 2026-12-01 | 2026-12-05 | Luke | Eric |
+  | :--: | :--: | :-- | :-- |  
+  | 2026-12-01 | 2026-12-05 | Che-Wei | Eric |
   | 2026-12-06 | 2026-12-10 | Eric | Freddy |
-  | 2026-12-11 | 2026-12-15 | Freddy | Che-Wei |
-  | 2026-12-16 | 2026-12-20 | Che-Wei | Luke |
-  | 2026-12-21 | 2026-12-25 | Luke | Eric |
+  | 2026-12-11 | 2026-12-15 | Freddy | Luke |
+  | 2026-12-16 | 2026-12-20 | Luke | Che-Wei |
+  | 2026-12-21 | 2026-12-25 | Che-Wei | Eric |
   | 2026-12-26 | 2026-12-30 | Eric | Freddy |
 **Why:** In CP2, we decided to iterate the code steward every 2 consecutive PRs. This approach led to 3 issues. (1) The code steward may be the developer. We didn't specify who should review the PR under such condition. (2) Opening a PR to assign the next code steward is redundant and occupies one PR slot. Namely, the code steward may only review 1 substantive PR. (3) Code steward may block the later reviews. In this entry, we assign code steward based on date instead of # of PR and propose alternative reviewer if the code steward is the developer or if the code steward blocks the PR too long. In this case, who to review which PR is clear.
 **Led-by:** Luke
