@@ -116,7 +116,7 @@ Transfer Flow Utility is a set of agent skills, run through an AI coding agent s
 | Skill | Role |
 |---|---|
 | `transfer-prepare` | Drafts the handoff document with a source for every fact and lists what it could not find as Open Questions. Later updates the same document with the giver's corrections and answers to the receiver's questions |
-| `transfer-quiz` | The giver writes a 2-5 question quiz on the Why and the What, answering it first. The receiver takes it before approving |
+| `transfer-quiz` | Drafts 2-5 questions on the Why and the What, with an answer key. The giver answers them first and approves the quiz before it is written. The receiver takes the quiz before approving the PR |
 | `transfer-review` | Checks the document and quiz for missing sources, contradictions, and quiz problems before the giver opens the PR |
 | `transfer-flow` | One entry point that runs the other three in order, for the giver or the receiver |
 
