@@ -34,7 +34,7 @@ These rules define the human-AI boundary of the tool. A change to a skill must n
 
 - Follow the Definition of Done in [`docs/PROJECT_OVERVIEW.md`](./docs/PROJECT_OVERVIEW.md#12-definition-of-done): every change has an issue and a PR, the PR template in `.github/PULL_REQUEST_TEMPLATE.md` is fully filled in, and a teammate other than the author approves it.
 - Before starting, check open and closed issues and PRs so that no one else is already doing the same work, then assign the issue to yourself.
-- During a checkpoint, branch from and open PRs against the checkpoint branch (for example `cp2-deliverables`). It is merged into `main` on merge day. Any teammate can merge a PR after a teammate other than the author approves it. The current code steward is recorded in `docs/DECISIONS.md`.
+- During a checkpoint, branch from and open PRs against the checkpoint branch (for example `cp2-deliverables`). It is merged into `main` on merge day. Only the current code steward merges, and the steward is recorded in `docs/DECISIONS.md`.
 - `Closes #N` does not close issues when the PR base is not `main`. Close them by hand after the merge.
 - Many PRs add entries to the end of `docs/DECISIONS.md`, so it often conflicts. When resolving, check that every entry is still complete.
 - Follow [`docs/AI_USAGE_GUIDELINES.md`](./docs/AI_USAGE_GUIDELINES.md): state in each PR how AI was used and how a human checked the result.
