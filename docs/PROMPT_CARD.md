@@ -38,12 +38,13 @@ Prompt: [`skills/transfer-prepare/SKILL.md`](../skills/transfer-prepare/SKILL.md
 |---|---|
 | **Purpose** | Draft a handoff document that covers both the Why and the What, so the giver does not start from a blank page, and keep that same document up to date as the giver corrects it and answers the receiver's questions. |
 | **Run by** | The giver, at the start of a handoff (Create mode), and after each round of corrections or receiver questions (Update mode). |
-| **Input** | From the giver: the handoff scope, and who the giver and the receiver are. Chat logs, meeting notes, documents, and the giver's notes as `.txt` or `.md` files; Git history of the related branch, commits, or paths. In Update mode, also the existing document, the giver's answers, and the receiver's comments on the PR. |
+| **Input** | From the giver: the handoff scope (Overall, a task or feature, a branch or commit, or files and directories), and who the giver and the receiver are. Chat logs, meeting notes, documents, and the giver's notes as `.txt` or `.md` files; Git history of the related branch, commits, or paths. In Update mode, also the existing document, the giver's answers, and the receiver's comments on the PR. |
 | **Output** | Create mode: a new file `handoffs/YYYY-MM-DD-<topic>.md` with all seven template sections, and the Quiz section left as `Pending`. Update mode: changes to the same file, and draft replies to the PR comments. |
 
 **What it is told to do**
 
 - Look for an existing handoff document first, pick Create or Update mode, and tell the giver which one.
+- Use the scope the giver states or the request makes clear. If it is still unclear, ask once before drafting: the scope is the only question asked before the draft. For an Overall handoff, summarize by major component and point to the decision log instead of copying it.
 - Draft first, then ask all open questions in one message. Write `Unknown` for a giver or receiver that is not given, instead of guessing from Git authorship.
 - Pair every fact with its source in the template's formats. Record the inspected branch, HEAD commit, and whether uncommitted changes are included.
 - Ignore commits and messages that are not about the handoff.
@@ -95,17 +96,18 @@ Prompt: [`skills/transfer-review/SKILL.md`](../skills/transfer-review/SKILL.md)
 |---|---|
 | **Purpose** | A check of the handoff document before the receiver sees it, to catch errors that the giver might miss. |
 | **Run by** | The giver, after the quiz is written and before opening the handoff PR for the first time. It is required, but its status does not block the PR. |
-| **Input** | The handoff document, its cited sources, Git history, and the template. |
+| **Input** | The handoff document, its cited sources, Git history, the template, and the quiz rules in `transfer-quiz`. |
 | **Output** | Findings in the chat only, each with an ID (R1, R2, ...), location, issue, evidence, impact, and suggested fix, ranked as Blocker, Warning, or Suggestion. An overall status: `NEEDS CORRECTION`, `NEEDS VERIFICATION`, or `READY FOR HUMAN REVIEW`. It does not change the document. |
 
 **What it is told to do**
 
-- Check the structure against the actual template file.
+- Find the handoff document the same way as the other skills, and check the structure against the actual template file.
 - Check that each cited source exists and supports its claim. Classify each claim as Supported, Unsupported, or Not verified, and prefer Not verified when the evidence is insufficient. A commit message alone does not prove that a feature works.
 - Look for decisions without reasons, unverified completion claims, missing blockers, vague next steps, Open Questions marked resolved without an answer, and exposed secrets.
-- Check that quiz questions match the document and do not depend on unresolved Open Questions. If the quiz is still `Pending`, report that the quiz review was not done.
+- Check the quiz against the rules in `transfer-quiz`, and check that its questions match the document and do not depend on unresolved Open Questions. If the quiz is still `Pending`, report that the quiz review was not done.
 - Never give `READY FOR HUMAN REVIEW` when the quiz is missing or a check could not be completed.
 - Use read-only inspection. Do not run project scripts or modify code.
+- After the findings, tell the giver to fix the ones they agree with (by hand or with `transfer-prepare` Update mode), to revise the affected quiz questions, and then to open the PR without running review again.
 
 **Human control points:** the giver decides which findings to fix and when to open the PR. The result is a report, not an approval.
 

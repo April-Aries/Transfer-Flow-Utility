@@ -45,8 +45,9 @@ Mark progress that no source confirms as "(reported, not verified)".
 
 ## Review Record
 
+<!-- The receiver confirms the handoff by approving the PR. Quiz results are added below. -->
+
 - **Corrected by:** Pending
-- **Confirmed by:** Pending
 
 ## Quiz
 

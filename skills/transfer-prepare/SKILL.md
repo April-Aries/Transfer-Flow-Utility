@@ -1,6 +1,6 @@
 ---
 name: transfer-prepare
-description: Draft a source-backed handoff document covering both Why (decisions and reasons) and What (completed work, current status, next steps), or update an existing one with the giver's corrections and answers to the receiver's questions. Use when a giver wants to hand off project work to a teammate, or to revise the handoff document after feedback.
+description: Draft a source-backed handoff document that covers the Why (decisions and reasons) and the What (completed work, current status, next steps), and keep that same document up to date. Run by the giver in two cases. (1) To start a handoff, draft the document from chat logs, Git history, notes, and the giver's input, with Open Questions for anything missing. (2) To update it, write the giver's corrections and answers to Open Questions into the existing document, or answer the receiver's comments on the handoff PR and draft replies. Triggers include "prepare a handoff", "hand off <work> to <name>", "update the handoff", "answer the comments on the handoff PR".
 ---
 
 # Transfer Prepare
@@ -23,7 +23,7 @@ Help the giver hand off both Why (decisions and their reasons) and What (complet
 Before anything else, look for an existing handoff document for this handoff:
 
 1. If the user names a handoff file, use it.
-2. Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. Keep only the files whose header matches the requested scope, giver, or receiver, when the request names them.
+2. Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. Keep only the files whose header matches the requested scope, giver, or receiver, when the request names them.
 
 Then choose the mode:
 
@@ -75,7 +75,7 @@ Read `skills/HANDOFF_TEMPLATE.md` at the root of the target project.
 - In the template's Scope field, state the established handoff scope explicitly (e.g., `Overall (entire project)` or `Feature: data loader`). Record the inspected version and treatment of uncommitted changes in Scope or Current Status without adding template sections. For Overall, summarize project-wide status by major component, prioritizing what the receiver needs to continue; cite the decision log for additional history instead of copying it. Keep missing participant identities as `Unknown`.
 - Add missing or conflicting information to Open Questions using the template's unchecked items. Include each conflicting claim and its source.
 - Keep questions focused on gaps that affect understanding, continuation, or verification of the handed-off work. Group related gaps, omit questions already answered by the request, and do not turn every undocumented alternative or incidental difference into a question.
-- Leave `Corrected by` and `Confirmed by` as `Pending`. Leave the Quiz section pending for `transfer-quiz`.
+- Leave `Corrected by` as `Pending`. Leave the Quiz section pending for `transfer-quiz`.
 
 ### C4. Check and present the draft
 
@@ -108,7 +108,7 @@ Read the document and `skills/HANDOFF_TEMPLATE.md` at the root of the target pro
 - When the giver says an item is wrong, replace it. Do not keep the wrong version next to the correction. When the correction conflicts with a source, keep each claim with its source as an Open Question, as in [C4](#c4-check-and-present-the-draft).
 - A receiver's question that the giver cannot answer yet becomes a new unchecked Open Question that links to the comment.
 - When an answer relies on a newer commit than the version recorded in Scope or Current Status, update the recorded version.
-- Do not edit the Quiz section or the Quiz results in Review Record. Do not change `Confirmed by`.
+- Do not edit the Quiz section or the Quiz results in Review Record.
 - Before writing, show the giver every change, section by section, as the text before and after. Write the changes only after the giver confirms. Then set `Corrected by` to the giver.
 
 ### U4. Reply to the receiver and present the next step
