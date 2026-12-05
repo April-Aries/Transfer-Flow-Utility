@@ -87,7 +87,10 @@ With only two pairs, these results can show whether the tool works in realistic 
 | Collects the provided inputs and drafts the handoff document | Which inputs to provide |
 | Links each item to its source | Whether each item is correct, and what to change |
 | Lists information it cannot find as open questions, instead of guessing | The answers to the open questions |
-| Flags decisions that appear to conflict across handoff documents | Which choice to keep when a conflict is real |
+| Lists each claim with its source when sources conflict | Which claim is correct |
+| Drafts quiz questions and an answer key | The answer key, through the giver's own answers, and whether to approve the quiz |
+| Reviews the document and quiz for missing sources, contradictions, and quiz problems | Which findings to fix |
+| Checks the receiver's quiz answers, explains mistakes, and drafts PR comments to the giver | Whether to post each comment |
 | | Whether the handoff is complete (the receiver approves the PR) |
 
-The AI never approves a handoff, fills a gap by guessing, or resolves a conflict on its own. In the evaluation, quiz answers are graded by team members against the answer key, not by AI.
+The AI never approves a handoff, fills a gap by guessing, or resolves a conflict on its own. In the evaluation, the quiz used as a metric is separate from the tool's quiz, and team members grade it against the answer key, not AI.

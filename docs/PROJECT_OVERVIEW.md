@@ -107,11 +107,20 @@ This information usually exists only in each member's head or in scattered chat 
 
 ## 3. Interaction Design Sketch
 
-This is an initial design and is expected to change during the semester.
+This section describes the current design. How the design changed since Checkpoint 1, and why, is recorded in [`DECISIONS.md`](./DECISIONS.md).
 
 ### 3.1 What the Tool Does
 
-Transfer Flow Utility is an agent skill, run through an AI coding agent such as Codex or Claude Code, inside the team's repository. When a member is about to hand off work, they run the skill. It collects the scattered context around that work and drafts a structured handoff document that covers both the Why (decisions and their reasons) and the What (completed work, current status, and next steps). The AI only drafts. The person handing off corrects the draft, the person receiving it confirms they understand it, and only then does the document become the team's shared record.
+Transfer Flow Utility is a set of agent skills, run through an AI coding agent such as Claude Code or Codex, inside the team's repository. When a member is about to hand off work, the skills collect the scattered context around that work into one handoff document that covers both the Why (decisions and their reasons) and the What (completed work, current status, and next steps), and then check that the receiver understands it. The AI only drafts and checks. The person handing off corrects the document, and the person receiving it decides when the handoff is complete.
+
+| Skill | Role |
+|---|---|
+| `transfer-prepare` | Drafts the handoff document with a source for every fact and lists what it could not find as Open Questions. Later updates the same document with the giver's corrections and answers to the receiver's questions |
+| `transfer-quiz` | Drafts 2-5 questions on the Why and the What, with an answer key. The giver answers them first and approves the quiz before it is written. The receiver takes the quiz before approving the PR |
+| `transfer-review` | Checks the document and quiz for missing sources, contradictions, and quiz problems before the giver opens the PR |
+| `transfer-flow` | One entry point that runs the other three in order, for the giver or the receiver |
+
+What each skill reads and writes is in the [Skill Index](../skills/SKILL_INDEX.md).
 
 ### 3.2 Inputs and Outputs
 
@@ -145,20 +154,24 @@ The two roles are the **giver**, who hands off the work, and the **receiver**, w
 ```mermaid
 sequenceDiagram
     autonumber
-    Giver ->> AI skill: run skill and input
-    AI skill ->> Giver: Draft with sources and open questions
-    Giver ->> Receiver: Correct draft, fill gaps, open PR
+    Giver ->> AI skills: Ask for a handoff and give inputs
+    AI skills ->> Giver: Draft with sources and Open Questions
+    Giver ->> AI skills: Corrections and answers
+    AI skills ->> Giver: Quiz draft, answered by the giver first
+    AI skills ->> Giver: Review findings
+    Giver ->> Receiver: Open PR with the document and quiz
     Receiver ->> Giver: Comment on unclear or missing points
-    Giver ->> Receiver: Answer and update document
-    Note over Giver,Receiver: (repeat 4-5 until nothing is unclear)
+    Giver ->> Receiver: Updated document, quiz, and replies
+    Note over Giver,Receiver: (repeat 7-8 until nothing is unclear)
+    Receiver ->> AI skills: Take the quiz
+    AI skills ->> Receiver: Explain mistakes, or draft comments to the giver
     Receiver ->> Giver: Approve PR, handoff complete
 ```
 
-1. The giver runs the skill and provides the inputs.
-2. The AI drafts the handoff document, links each item to its source, and lists what it could not find as open questions.
-3. The giver corrects errors, fills in the open questions, and opens a PR containing the document.
-4. The receiver reads the document in the PR and comments on anything unclear or missing.
-5. The giver answers by updating the document. Steps 4 and 5 repeat until the receiver has no remaining questions.
-6. The receiver approves the PR. The merged document is the team's agreed record of the handoff.
+- **The giver prepares (1-5).** `transfer-prepare` drafts the document. The giver corrects it and answers the Open Questions. `transfer-quiz` drafts the quiz, and the giver answers it before seeing the answer key, so that the key matches what the giver meant. `transfer-review` reports problems, and the giver decides which to fix.
+- **Both discuss in the PR (6-8).** The receiver reads the document and comments on anything unclear. The giver answers by updating the same document, and revises the affected quiz questions.
+- **The receiver checks their understanding (9-11).** The receiver takes the quiz, with the document open. For each wrong answer, the AI either explains the point until the receiver understands it, or, if the document is unclear, drafts a PR comment for the giver. When the quiz has passed and nothing is unclear, the receiver approves the PR. The merged document is the team's agreed record of the handoff.
 
-**Integration.** When several members worked in parallel, each of them follows the same flow, with the integrator as the receiver. Because every handoff document lists its decisions in the same structure, the skill can compare the documents and flag decisions that appear to conflict, such as different training settings. The integrator reviews each flagged conflict with the members involved, and they decide which choice to keep before combining the code. This conflict check is tentative and may be dropped or changed as the design develops.
+The skills never commit, push, approve, or merge. Each step and the skill it uses are in the [README](../README.md#how-it-works).
+
+**Integration.** When several members worked in parallel, each of them follows the same flow, with the integrator as the receiver. Because every handoff document lists its decisions in the same structure, the integrator can compare the Decisions of the documents to find choices that conflict, such as different training settings, and decide with the members involved which choice to keep before combining the code. The skills do not compare documents yet. An AI check across handoff documents is proposed in [#63](https://github.com/April-Aries/Transfer-Flow-Utility/issues/63).

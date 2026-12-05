@@ -2,25 +2,24 @@
 
 ## Section 1 - What AI tools we plan to use, and what we will use each for
 
-- We will ask Codex to evaluate team-written skills for correctness, clarity, missing edge cases, and consistency with project requirements. We can use Codex to generate skills, but we must personally review, explain, and test them before merging.
-- We will use Codex to test our skills with representative inputs, followed by a manual review to identify cases where they do not work as intended.
-- We will use Codex to summarize team discussions, decisions, and work handoff information.
-- Codex will not decide whether the team has reached a consensus, assign responsibilities, or decide whether a handoff is complete. Team members must verify and approve the summary.
+- We will ask an AI coding agent, Claude Code or Codex, to evaluate team-written skills for correctness, clarity, missing edge cases, and consistency with project requirements. We can use the agent to generate skills, but we must personally review, explain, and test them before merging.
+- We will use the agent to test our skills with representative inputs, followed by a manual review to identify cases where they do not work as intended.
+- We will use the agent to summarize team discussions, decisions, and work handoff information.
+- The agent will not decide whether the team has reached a consensus, assign responsibilities, or decide whether a handoff is complete. Team members must verify and approve the summary.
 
 ## Section 2 - How we will document AI interactions
 
-- When an AI interaction affects repository code, documentation, or a project decision, we will document the following fields in the prompt engineering log:
-  - The AI tool used
-  - The prompt submitted
-  - A summary of the AI response
-  - The actions taken after receiving the response
-  - The reason for taking those actions
-- One-off questions do not require a log entry if their output does not affect the repository or a project decision.
+- When an AI interaction affects repository code, documentation, or a project decision, we will document it in the **AI Usage** section of the pull request that contains the change (see [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)):
+  - The AI tool and model used
+  - The instruction given to the AI, with a link to the prompt or spec if it is long
+  - What the AI produced
+  - What we changed afterwards, and why
+- Every pull request must state whether AI was used, how it was used, and how a human verified the result.
+- One-off questions do not need to be recorded if their output does not affect the repository or a project decision.
 - We will add an entry to `DECISIONS.md` when:
   - A new concern arises and requires a team decision
   - The problem or solution changes
   - The organization of the team changes, such as choosing the Code Steward
-- Every pull request must state whether AI was used, how it was used, and how a human verified the result.
 
 ## Section 3 - How we will handle disagreements about AI output quality
 
