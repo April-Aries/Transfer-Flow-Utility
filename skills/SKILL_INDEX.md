@@ -1,6 +1,6 @@
 # Skill Index
 
-The skills of Transfer Flow Utility. Each skill reads and writes only the handoff document in `handoffs/`, in the format of [`HANDOFF_TEMPLATE.md`](./HANDOFF_TEMPLATE.md). None of them commits, pushes, approves, or merges. See the [README](../README.md) for installation and the full flow.
+The skills of Transfer Flow Utility. Each skill reads and writes only the handoff document in `handoffs/`, in the format of [`HANDOFF_TEMPLATE.md`](./assets/HANDOFF_TEMPLATE.md). None of them commits, pushes, approves, or merges. See the [README](../README.md) for installation and the full flow.
 
 | Skill | Run by | When | Reads | Writes |
 |---|---|---|---|---|

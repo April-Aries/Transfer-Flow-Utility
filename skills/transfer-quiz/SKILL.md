@@ -18,7 +18,7 @@ The skill has two modes:
    - If the user names a file, use it. If the user names a PR, use the handoff files that the PR changes (`gh pr view <n> --json files`).
    - Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. If no file is found, list all files in `handoffs/` instead.
    - If exactly one file is found, tell the user which file you are using. If several are found, ask the user which one. If there are no handoff files at all, tell the user to create one first, for example with `transfer-prepare`, and stop.
-2. Read the whole document before doing anything else. Its structure follows `skills/HANDOFF_TEMPLATE.md`.
+2. Read the whole document before doing anything else. Its structure follows `skills/assets/HANDOFF_TEMPLATE.md`.
 3. Choose the mode. Use the user's request if it says whether they are the giver or the receiver. Otherwise, decide from the document:
    - Compare the user's name (`git config user.name`) with the **Giver** and **Receiver** fields.
    - If the Quiz section still says `Pending`, only Generate mode can run. If the user is the receiver, tell them that the giver has not written the quiz yet, and stop.

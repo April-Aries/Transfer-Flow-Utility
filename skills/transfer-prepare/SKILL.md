@@ -67,7 +67,7 @@ Start with the project directory structure and README. Then inspect documents, s
 - If sources conflict, preserve each claim with its source for the giver to clarify.
 
 ### C3. Draft the handoff document
-Read `skills/HANDOFF_TEMPLATE.md` at the root of the target project.
+Read `skills/assets/HANDOFF_TEMPLATE.md` at the root of the target project.
 
 - Save the draft as `handoffs/YYYY-MM-DD-<topic>.md` under the target project directory.
 - Preserve the template's section names and source formats. Fill in the header and the decisions, completed work, current status, and next steps from the available evidence.
@@ -89,7 +89,7 @@ Read `skills/HANDOFF_TEMPLATE.md` at the root of the target project.
 Use this mode both before the PR, when the giver corrects the draft and answers Open Questions, and after the PR is opened, when the giver answers the receiver's questions. Preserve the scope recorded in the existing handoff; do not show the four scope choices again unless the giver explicitly requests a scope change. Always edit the existing document. Never regenerate it.
 
 ### U1. Collect the items to handle
-Read the document and `skills/HANDOFF_TEMPLATE.md` at the root of the target project. Then collect:
+Read the document and `skills/assets/HANDOFF_TEMPLATE.md` at the root of the target project. Then collect:
 
 - Corrections and answers that the giver gives in the request or the conversation.
 - Open Questions that are still unchecked (`- [ ]`).

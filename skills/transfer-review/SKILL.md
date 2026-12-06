@@ -14,7 +14,7 @@ description: Review a handoff document before the receiver sees it. It checks th
 ## Inputs
 
 - Handoff to review: a document such as `handoffs/YYYY-MM-DD-<topic>.md`, found as described in Step 1.
-- Shared format: `skills/HANDOFF_TEMPLATE.md`. Read this actual file before checking headings or fields. Do not copy or redefine the template in this skill.
+- Shared format: `skills/assets/HANDOFF_TEMPLATE.md`. Read this actual file before checking headings or fields. Do not copy or redefine the template in this skill.
 - Quiz rules: `skills/transfer-quiz/SKILL.md`, which defines the questions and the Quiz format. Read this actual file before checking the quiz. Do not copy or redefine its rules in this skill.
 - Original evidence: cited chats history, Git history, meeting notes and documents, and the giver's own notes, relevant repository files, and Git scope if available.
 - Quiz: inspect the `## Quiz` section of the same handoff document.
@@ -35,7 +35,7 @@ Note:
 
 ### Step 2: Check document structure
 
-Compare the handoff document against the actual `skills/HANDOFF_TEMPLATE.md`.
+Compare the handoff document against the actual `skills/assets/HANDOFF_TEMPLATE.md`.
 
 Check:
 - All seven required sections exist and follow the template order.
