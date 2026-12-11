@@ -26,7 +26,7 @@ Two people take part: the **giver**, who hands off the work, and the **receiver*
 | 7 | Receiver | The receiver takes the quiz. The agent explains wrong answers or drafts PR comments for unclear points, posting them only after the receiver confirms | `transfer-quiz` (Take mode) |
 | 8 | Receiver | When the quiz has passed, the receiver approves the PR | (by hand) |
 
-To run every step from one entry point, use `transfer-flow` (see [Complete workflow](#complete-workflow)). The full list of skills is in the [Skill Index](./skills/SKILL_INDEX.md), and the document format is in [`skills/HANDOFF_TEMPLATE.md`](./skills/HANDOFF_TEMPLATE.md).
+To run every step from one entry point, use `transfer-flow` (see [Complete workflow](#complete-workflow)). The full list of skills is in the [Skill Index](./skills/SKILL_INDEX.md), and the document format is in [`skills/assets/HANDOFF_TEMPLATE.md`](./skills/assets/HANDOFF_TEMPLATE.md).
 
 ## Human-AI Boundary
 
@@ -43,7 +43,7 @@ AI drafts the handoff document, links sources, and flags missing information and
 The giver and the receiver both need the skills, so install them once in the team's repository and commit them.
 
 1. Clone this repository next to your project, for example to `../Transfer-Flow-Utility`.
-2. In the root of your project, copy the `skills/` folder. The skills read `skills/HANDOFF_TEMPLATE.md` at this path, so keep the folder at the repository root.
+2. In the root of your project, copy the `skills/` folder. The skills read `skills/assets/HANDOFF_TEMPLATE.md` at this path, so keep the folder at the repository root.
 3. Copy all four skill folders (`transfer-flow`, `transfer-prepare`, `transfer-quiz`, and `transfer-review`) together to where your agent loads skills from: `.claude/skills/` for Claude Code, `.agents/skills/` for Codex. Copy to both if your team uses both.
 4. Commit the copied folders.
 
@@ -121,7 +121,9 @@ You can also run individual stages as below.
 │   └── PROJECT_OVERVIEW.md
 ├── README.md
 ├── skills                        # Source of the skills
-│   ├── HANDOFF_TEMPLATE.md       # Shared handoff document format
+│   ├── assets/
+│   │   ├── HANDOFF_TEMPLATE.md   # Shared handoff document format
+│   │   └── REPORT_TEMPLATE.md    # Shared test report document format
 │   ├── SKILL_INDEX.md            # What each skill does and when to use it
 │   ├── transfer-flow             # Entry point for the complete workflow
 │   │   └── SKILL.md

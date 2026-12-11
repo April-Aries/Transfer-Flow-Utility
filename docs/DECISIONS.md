@@ -197,10 +197,10 @@ After #53, the next code steward is Freddy.
 **Alternative rejected:** Having the receiver fill it in before approving (the same confirmation done twice).
 **Led by:** Eric
 
-## 2026-12-01 - Move template files used by skill under skills/assets
+## 2026-12-07 - Move template files used by skill under skills/assets
 **What:** Move HANDOFF_TEMPLATE.md and REPORT_TEMPLATE.md to skills/assets
 **Why:** When using a skill, the related files may be put under `skills/{skill name}/assets/`.
-  * Originally, Luke decided to create `assets/` under each skill, then put the template file under such directory. This decision is rejected since it increased the potential inconsistency if the template file is changed.
-  * Anthropic suggests to put the relative paths of related materials as needed, but not strictly defined the architecture in the Claude's official [best practice(https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#progressive-disclosure-patterns).
+  * Anthropic suggests to put the relative paths of related materials as needed, but not strictly defined the architecture in the Claude's official [best practice](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#progressive-disclosure-patterns).
   * Integrate with the above 2 findings, Luke decided to put the template files into a single `skills/assets/` directory rather than creating the assets directory for each skill.
+**Alternative rejected:** Originally, Luke decided to create `assets/` under each skill, then put the template file under such directory. This decision is rejected since it increased the potential inconsistency if the template file is changed.
 **Led by:** Luke

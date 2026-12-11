@@ -131,4 +131,4 @@ Each case has one primary target and starts a fresh session for that skill. The 
 
 ## Results
 
-The test report template refers to [REPORT_TEMPLATE.md](skills/assets/REPORT_TEMPLATE.md). The file describe how you record the test results.
+The test report template refers to [REPORT_TEMPLATE.md](../skills/assets/REPORT_TEMPLATE.md). The file describe how you record the test results.
