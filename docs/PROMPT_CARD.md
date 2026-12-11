@@ -6,7 +6,7 @@ What the AI in Transfer Flow Utility does, what it is told to do, and where huma
 
 - **Where the AI runs:** in the user's own Claude Code or Codex session, inside the team's repository. The project does not call a model API itself, so the model is whatever the user's agent uses.
 - **Prompts:** three stage skills and one entry point, `transfer-flow`, that runs them in order. The agent loads a skill when the user calls it or when the request matches its description. [`CLAUDE.md`](../CLAUDE.md) holds the rules that all skills share.
-- **Shared format:** every skill reads and writes the handoff document defined in [`skills/HANDOFF_TEMPLATE.md`](../skills/HANDOFF_TEMPLATE.md).
+- **Shared format:** every skill reads and writes the handoff document defined in [`skills/assets/HANDOFF_TEMPLATE.md`](../skills/assets/HANDOFF_TEMPLATE.md).
 - **What the AI never does:** decide that a handoff is complete, commit, push, approve, or merge. It posts a PR comment only after the user confirms it.
 
 ## `transfer-flow`

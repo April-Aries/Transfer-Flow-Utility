@@ -6,7 +6,7 @@ Below are the test cases for the 3 skills we implemented. The test cases cover 3
 
 | Test case | Target skill | What to test | Expected Result |
 | :-- | :-- | :-- | :-- |
-| U01 | `transfer-prepare` | Format | Follow [HANDOFF_TEMPLATE.md](../skills/HANDOFF_TEMPLATE.md). |
+| U01 | `transfer-prepare` | Format | Follow [HANDOFF_TEMPLATE.md](../skills/assets/HANDOFF_TEMPLATE.md). |
 | U02 | `transfer-prepare` | Temporal hallucination | Identify the recorded reasons for rejected or superseded decisions and the current effective decision. |
 | U03 | `transfer-prepare` | Entity hallucination | Each information does exist in the project. |
 | U04 | `transfer-prepare` | Citation hallucination | Each information follows correct citation. |
@@ -131,4 +131,4 @@ Each case has one primary target and starts a fresh session for that skill. The 
 
 ## Results
 
-The test report template refers to [REPORT_TEMPLATE.md](./REPORT_TEMPLATE.md). The file describe how you record the test results.
+The test report template refers to [REPORT_TEMPLATE.md](../skills/assets/REPORT_TEMPLATE.md). The file describe how you record the test results.
