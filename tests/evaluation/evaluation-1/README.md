@@ -25,35 +25,55 @@
 
 | Metric | Session 1 | Session 2 |
 | :-- | :-- | :-- |
-| Receiver's quiz score |  |  |
-| Number of clarification |  |  |
-| Number of factual errors in the handoff document |  |  |
-| Total handoff time (unit: min) | Document preparation: 50<br/>Review and correction: 5<br/>Brief handoff meeting: <br/>Quiz:  | Document preparation: 4<br/>Review and correction: 23<br/>Brief handoff meeting: <br/>Quiz: |
-| Ease ratings (1-5, and which is preferred) |  |  |
-| Participants' comments |  |  |
+| Receiver's quiz score | 1 | 3 |
+| Number of clarification | 7 | 0 |
+| Number of factual errors in the handoff document | 0 | 0 |
+| Total handoff time (unit: min) | Document preparation: 50<br/>Review and correction: 5<br/>Brief handoff meeting: 18<br/>Quiz: 12 | Document preparation: 4<br/>Review and correction: 23<br/>Brief handoff meeting: 10<br/>Quiz: 14 |
+| Ease ratings (1-5, and which is preferred) | 4 | 2 |
+| AI or translator usage | N/A | N/A |
+
+# Comments from the Interviewee
+
+[Pre-interview]
+
+- What are the handoff challenges you imagine before the evaluation?
+   - Kano is currently working in a project which shares a PVE accross different sub-projects. However, there is no document recording what and why the changes, who is the one who made the change, current status. Additionally, he figures out the granularity of the document is not consistent.
+- What should be included in the handoff?
+   - Project goal
+   - Complete works
+   - What has been tried but failed
+
+[Post-interview]
+
+- What should be added in the AI-generated handoff?
+   - Development conventions
+   - FAQ (e.g., If I have question about part A, who or where should I look for?)
+- Any improvement?
+   - Make sure interviewee experience, development convention before running the evaluation. For example, if the interviewee has 0 knowledge about GitHub, he/she will not know what is a PR
+   - Tested project should be different from this one
+
 
 # Appendix
 
-## Session 2 AI Usage
+- [Session 1 Handoff](./handoff-issue71.md)
+- [Session 2 Handoff](../../../handoffs/2026-12-17-quiz-concept-types.md)
+- Session 2 prompt (Claude Code Opus 5.5)
+   ```
+   /transfer-flow I am the giver. Start a new handoff.
 
-> Model: Claude Code Opus 5.5
+   - Giver: Luke
+   - Receiver: Kano
+   - Scope: Issue #71 only (https://github.com/April-Aries/Transfer-Flow-Utility/issues/71). Implementation has not started. Kano will take it over from the beginning.
+   - Sources: the issue, this repository, and my notes below. Do not use anything under tests/evaluation/ or any other handoff document for Issue #71.
 
-```
-/transfer-flow I am the giver. Start a new handoff.
+   My notes:
+   1. The quiz must cover these concept types, with at least one question each:
+      (1) what problem the project solves (new), (2) what the project's solution is (new), (3) what this issue is about (new), (4) how it will be solved, (5) why this issue exists, (6) the current status, (7) the development conventions, (8) who to ask for help, (9) how to test the work.
+   2. This replaces the current 2-5 question limit in transfer-quiz.
+   3. Rejected alternative: keeping the 2-5 question limit. Reason: too few questions cannot show the full picture, while more questions spread over several aspects can still keep the quiz quality.
+   4. If a type has no content, the skill must ask the giver and drop that question only after the giver confirms.
+   5. Also keep README.md, skills/SKILL_INDEX.md, and docs/PROMPT_CARD.md in sync.
+   6. Contact for questions: Luke.
 
-- Giver: Luke
-- Receiver: Kano
-- Scope: Issue #71 only (https://github.com/April-Aries/Transfer-Flow-Utility/issues/71). Implementation has not started. Kano will take it over from the beginning.
-- Sources: the issue, this repository, and my notes below. Do not use anything under tests/evaluation/ or any other handoff document for Issue #71.
-
-My notes:
-1. The quiz must cover these concept types, with at least one question each:
-   (1) what problem the project solves (new), (2) what the project's solution is (new), (3) what this issue is about (new), (4) how it will be solved, (5) why this issue exists, (6) the current status, (7) the development conventions, (8) who to ask for help, (9) how to test the work.
-2. This replaces the current 2-5 question limit in transfer-quiz.
-3. Rejected alternative: keeping the 2-5 question limit. Reason: too few questions cannot show the full picture, while more questions spread over several aspects can still keep the quiz quality.
-4. If a type has no content, the skill must ask the giver and drop that question only after the giver confirms.
-5. Also keep README.md, skills/SKILL_INDEX.md, and docs/PROMPT_CARD.md in sync.
-6. Contact for questions: Luke.
-
-These notes describe the work Kano will do. Do not implement them, and follow the currently installed skills for this handoff, including its quiz.
-```
+   These notes describe the work Kano will do. Do not implement them, and follow the currently installed skills for this handoff, including its quiz.
+   ```
