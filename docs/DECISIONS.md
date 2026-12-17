@@ -204,3 +204,9 @@ After #53, the next code steward is Freddy.
   * Integrate with the above 2 findings, Luke decided to put the template files into a single `skills/assets/` directory rather than creating the assets directory for each skill.
 **Alternative rejected:** Originally, Luke decided to create `assets/` under each skill, then put the template file under such directory. This decision is rejected since it increased the potential inconsistency if the template file is changed.
 **Led by:** Luke
+
+## 2026-12-14 - Fix the problems found in an end-to-end trial
+**What:** The agent no longer proposes an answer for the giver to accept, shows the conflicting source when a correction contradicts it and lets the giver decide, and asks before pulling the other person's changes. It also lists cited files that are not in Git, keeps quiz options alike, and says what a revised question tested before and tests now.
+**Why:** In a trial of the whole handoff on 2026-12-11, AI suggestions were recorded as the giver's own words, correct quiz options were easy to spot, and the receiver could not open some cited notes.
+**Alternative rejected:** Letting the giver accept an answer drafted by the AI (the document then cites `giver` for something the giver did not say).
+**Led by:** Eric
