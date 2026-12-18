@@ -11,16 +11,16 @@
 
 ## Session 1
 
-| Step | Description |
-| :--: | :-- |
+| Step | Pair 1 | Pair 2 |
+| :--: | :-- | :-- |
 | 1 | Giver drafted handoff by hand<br/>Giver generated quiz by skill<br/>Giver assigned issue to receiver | Giver drafted handoff by skill<br/>Giver generated quiz by skill<br/>Giver assigned issue to receiver |
 | 2 | Receiver read materials<br/>Receiver is allowed to clarify | Receiver read materials<br/>Receiver is allowed to clarify |
 | 3 | Receiver took quizzes | Receiver took quizzes |
 
 ## Session 2
 
-| Step | Description |
-| :--: | :-- |
+| Step | Pair 1 | Pair 2 |
+| :--: | :-- | :-- |
 | 4 | Giver drafted handoff by skill<br/>Giver generated quiz by skill<br/>Giver assigned issue to receiver | Giver drafted handoff by hand<br/>Giver generated quiz by skill<br/>Giver assigned issue to receiver |
 | 5 | Receiver read materials<br/>Receiver is allowed to clarify | Receiver read materials<br/>Receiver is allowed to clarify |
 | 6 | Receiver took quizzes | Receiver took quizzes |
@@ -29,7 +29,7 @@ The quiz of both pairs are the same.
 
 # Metrics
 
-| Metric | Session 1 | Session 2 | Explanation |
+| Metric | Pair 1 | Pair 2 | Explanation |
 | :-- | :-- | :-- | :-- |
 | Receiver's quiz score | 1 -> 3 | 4 -> 3 | The quiz score is higher with our tools, even the receiver has read the whole project before in session 2 |
 | Number of clarification | 7 -> 0 | 2 -> 4 | The human-drafted handoffs require more clarification |
