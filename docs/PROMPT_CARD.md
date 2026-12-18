@@ -45,14 +45,14 @@ Prompt: [`skills/transfer-prepare/SKILL.md`](../skills/transfer-prepare/SKILL.md
 
 - Look for an existing handoff document first, pick Create or Update mode, and tell the giver which one.
 - Use the scope the giver states or the request makes clear. If it is still unclear, ask once before drafting: the scope is the only question asked before the draft. For an Overall handoff, summarize by major component and point to the decision log instead of copying it.
-- Draft first, then ask all open questions in one message. Write `Unknown` for a giver or receiver that is not given, instead of guessing from Git authorship.
+- Draft first, then ask all open questions in one message. List the cited files that are not tracked by Git, because the receiver cannot see them in the PR. Write `Unknown` for a giver or receiver that is not given, instead of guessing from Git authorship.
 - Pair every fact with its source in the template's formats. Record the inspected branch, HEAD commit, and whether uncommitted changes are included.
 - Ignore commits and messages that are not about the handoff.
 - Tell reported progress, code observations, and execution results apart. Do not claim that something runs unless a result shows it.
 - When a reason or rejected alternative is missing, write `Unknown` or add an Open Question instead of guessing. When sources conflict, list every claim with its source and do not pick one.
 - Label its own suggestions in Next Steps as "Suggested, not agreed".
 - In Create mode, stop instead of overwriting an existing file.
-- In Update mode, edit only the affected parts of the same document, keep the existing IDs, never write an answer the giver did not give and no source supports, and show every change before writing it. Post replies to PR comments only after the giver confirms them and has pushed the update.
+- In Update mode, first check whether the local branch is behind the PR, and pull only after the giver agrees. When a correction conflicts with a source, show the giver the source and let the giver decide: replace the item, or keep both claims as an Open Question. Edit only the affected parts of the same document, keep the existing IDs, never write an answer the giver did not give and no source supports, never draft an answer for the giver to accept, and show every change before writing it. Replies to PR comments contain only the giver's answer and what changed. Post them only after the giver confirms them and has pushed the update.
 
 **Human control points:** the giver chooses the scope and the inputs, approves every change to the document, answers the Open Questions and the receiver's questions, and confirms each PR reply before it is posted.
 
@@ -67,15 +67,17 @@ Prompt: [`skills/transfer-quiz/SKILL.md`](../skills/transfer-quiz/SKILL.md)
 | **Input** | The handoff document. |
 | **Output** | Generate mode: the Quiz section, with an answer key in a `<details>` block. Take mode: a Quiz result in the Review Record (`Passed` or `Waiting for giver`), and PR comments for the giver. |
 
+**Before either mode:** check whether the local branch is behind the PR, and pull only after the user agrees.
+
 **What it is told to do: Generate mode**
 
 - Do not start while Open Questions are unresolved, unless the giver says they do not matter to the receiver.
 - Write 2-5 questions on the points where a misunderstanding would do real damage: decisions and their reasons first, then current status, next steps, and easily confused points. At least one question on the Why and one on the What. No trivia, and no questions added just to reach five.
 - Label each question with its topic, the section its answer comes from, such as `Why - Decisions`.
-- Use multiple choice for at least half of the questions, always with an `I'm not sure` option.
+- Use multiple choice for at least half of the questions, always with an `I'm not sure` option. Write the options with similar length and detail, so that the receiver cannot pick the correct one just because it stands out, for example because it is the only long or specific option.
 - Every answer must be supported by the document alone. If it is not, ask the giver to add the information to the document instead of hiding it in the answer key.
 - Show the giver the questions without the answer key and ask the giver to answer them first. Resolve every difference by fixing the key, rewriting the question, or asking the giver to add to the document. Write the quiz only after the giver approves it.
-- When the document changes, revise only the affected questions and raise their revision number.
+- When the document changes, revise only the affected questions and raise their revision number. A revised question keeps testing its point unless the giver agrees to drop it.
 
 **What it is told to do: Take mode**
 
