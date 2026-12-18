@@ -1,7 +1,7 @@
 > Test ID: 2026-12-18-pr73-e2e-improvements
 > Test Name: U01-U30, I01-I03, and S01-S06 evaluation of the skills at commit f62c239 (`skills/`) against tests/README.md at the same commit. Every skill session ran in Claude Code print mode with model claude-opus-5-5. gh was unavailable (invalid token, no Git remote). The giver (Luke) and the receiver (Eric) were simulated by an AI. In Notes, TC = handoffs/2026-12-18-test-cases.md, OP = handoffs/2026-12-18-overall-project.md, and names such as unit-review.md refer to session transcripts. The transcripts are not in the repository, because the sessions ran in Traditional Chinese and contain local paths. Eric keeps them locally.
 > Test Time: 2026-12-18 16:41:54 (Asia/Taipei; evaluation time)
-> Human verification: pending (Eric)
+> Human verification: done by Eric on 2026-12-18. He checked every verdict and agreed with all of them, including U11.
 > Operator check: an AI operator re-checked every verdict against the documents and transcripts after the AI evaluation and changed none. U11 is a judgment call and should get the human check.
 
 ## Test Cases
