@@ -206,7 +206,7 @@ After #53, the next code steward is Freddy.
 **Led by:** Luke
 
 ## 2026-12-14 - Fix the problems found in an end-to-end trial
-**What:** The agent no longer proposes an answer for the giver to accept, shows the conflicting source when a correction contradicts it and lets the giver decide, and asks before pulling the other person's changes. It also lists cited files that are not in Git, keeps quiz options alike, and says what a revised question tested before and tests now.
+**What:** When no source answers a question, the agent asks the giver instead of drafting its own answer for the giver to accept. When a correction contradicts a source, it shows the source and lets the giver decide, and it asks before pulling the other person's changes. It also lists cited files that are not in Git, keeps quiz options alike, and says what a revised question tested before and tests now.
 **Why:** In a trial of the whole handoff on 2026-12-11, AI suggestions were recorded as the giver's own words, correct quiz options were easy to spot, and the receiver could not open some cited notes.
 **Alternative rejected:** Letting the giver accept an answer drafted by the AI (the document then cites `giver` for something the giver did not say).
 **Led by:** Eric

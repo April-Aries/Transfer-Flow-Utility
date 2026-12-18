@@ -74,7 +74,7 @@ Prompt: [`skills/transfer-quiz/SKILL.md`](../skills/transfer-quiz/SKILL.md)
 - Do not start while Open Questions are unresolved, unless the giver says they do not matter to the receiver.
 - Write 2-5 questions on the points where a misunderstanding would do real damage: decisions and their reasons first, then current status, next steps, and easily confused points. At least one question on the Why and one on the What. No trivia, and no questions added just to reach five.
 - Label each question with its topic, the section its answer comes from, such as `Why - Decisions`.
-- Use multiple choice for at least half of the questions, always with an `I'm not sure` option. Make the options alike, so that the correct one cannot be spotted without reading the document.
+- Use multiple choice for at least half of the questions, always with an `I'm not sure` option. Write the options with similar length and detail, so that the receiver cannot pick the correct one just because it stands out, for example because it is the only long or specific option.
 - Every answer must be supported by the document alone. If it is not, ask the giver to add the information to the document instead of hiding it in the answer key.
 - Show the giver the questions without the answer key and ask the giver to answer them first. Resolve every difference by fixing the key, rewriting the question, or asking the giver to add to the document. Write the quiz only after the giver approves it.
 - When the document changes, revise only the affected questions and raise their revision number. A revised question keeps testing its point unless the giver agrees to drop it.
