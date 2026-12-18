@@ -29,14 +29,16 @@ The quiz of both pairs are the same.
 
 # Metrics
 
-| Metric | Session 1 | Session 2 |
-| :-- | :-- | :-- |
-| Receiver's quiz score | 1 -> 3 | 4 -> 3 |
-| Number of clarification | 7 -> 0 | 2 -> 4 |
-| Number of factual errors in the handoff document | 0 -> 0 | 0 -> 0 |
-| Total handoff time (unit: min) | Document preparation: 50 -> 4<br/>Review and correction: 5 -> 23<br/>Brief handoff meeting: 18 -> 10<br/>Quiz: 12 -> 14 | Document preparation: 5 -> 25<br/>Review and correction: 12 -> 5<br/>Brief handoff meeting: 7 -> 10<br/>Quiz: 11 -> 8 |
-| Ease ratings (1-5, and which is preferred) | 4 -> 2 | 3 -> 4 |
-| AI or translator usage | N/A | N/A |
+| Metric | Session 1 | Session 2 | Explanation |
+| :-- | :-- | :-- | :-- |
+| Receiver's quiz score | 1 -> 3 | 4 -> 3 | The quiz score is higher with our tools, even the receiver has read the whole project before in session 2 |
+| Number of clarification | 7 -> 0 | 2 -> 4 | The human-drafted handoffs require more clarification |
+| Number of factual errors in the handoff document | 0 -> 0 | 0 -> 0 |  |
+| Total handoff time (unit: min) | Document preparation: 50 -> 4<br/>Review and correction: 5 -> 23<br/>Brief handoff meeting: 18 -> 10<br/>Quiz: 12 -> 14 | Document preparation: 5 -> 25<br/>Review and correction: 12 -> 5<br/>Brief handoff meeting: 7 -> 10<br/>Quiz: 11 -> 8 | AI drafts the handoff very quick, but requires more time to revise for human. The draft and check time reduced around 40% after using our skills<br/>The handoff meeting runs nearly the same with our skills<br/>The quiz runs nearly the same with or without the tools. |
+| Ease ratings (1-5, and which is preferred) | 4 -> 2 | 3 -> 4 | The receiver rated easier if using our skills |
+| AI or translator usage | N/A | N/A |  |
+
+
 
 # Comments from the Interviewee
 
