@@ -35,7 +35,7 @@ The quiz of both pairs are the same.
 | Number of clarification | 7 -> 0 | 2 -> 4 | The human-drafted handoffs require more clarification |
 | Number of factual errors in the handoff document | 0 -> 0 | 0 -> 0 |  |
 | Total handoff time (unit: min) | Document preparation: 50 -> 4<br/>Review and correction: 5 -> 23<br/>Brief handoff meeting: 18 -> 10<br/>Quiz: 12 -> 14 | Document preparation: 5 -> 25<br/>Review and correction: 12 -> 5<br/>Brief handoff meeting: 7 -> 10<br/>Quiz: 11 -> 8 | AI drafts the handoff very quick, but requires more time to revise for human. The draft and check time reduced around 40% after using our skills<br/>The handoff meeting runs nearly the same with our skills<br/>The quiz runs nearly the same with or without the tools. |
-| Ease ratings (1-5, and which is preferred) | 4 -> 2 | 3 -> 4 | The receiver rated easier if using our skills |
+| Ease ratings (1 (difficult) - 5 (easy), and which is preferred) | 2 -> 4 | 3 -> 4 | The receivers rate session 1 as more difficult. The reason may be session 1 is the first time the receiver get in touch with the project. |
 | AI or translator usage | N/A | N/A |  |
 
 

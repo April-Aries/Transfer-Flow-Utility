@@ -29,7 +29,7 @@
 | Number of clarification | 7 | 0 |
 | Number of factual errors in the handoff document | 0 | 0 |
 | Total handoff time (unit: min) | Document preparation: 50<br/>Review and correction: 5<br/>Brief handoff meeting: 18<br/>Quiz: 12 | Document preparation: 4<br/>Review and correction: 23<br/>Brief handoff meeting: 10<br/>Quiz: 14 |
-| Ease ratings (1-5, and which is preferred) | 4 | 2 |
+| Ease ratings (1-5, and which is preferred) | 2 | 4 |
 | AI or translator usage | N/A | N/A |
 
 # Comments from the Interviewee
