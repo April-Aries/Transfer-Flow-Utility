@@ -66,7 +66,7 @@ An easily confused point takes the topic of the section it comes from. If the an
 Rules for every question:
 
 - **Every answer must be supported by the document alone.** The receiver only has the document. If the correct answer depends on information that is not in the document, the document has a gap: tell the giver what is missing and ask them to add it to the document, by hand or with `transfer-prepare` (Update mode), instead of hiding the information in the answer key.
-- Every answer key entry cites its **source**: the section and item of the handoff document it comes from.
+- Every answer key entry cites its **source**: the section and item of the handoff document it comes from. For optional subsections, use stable IDs (e.g., `Current Status > DC1` or `Next Steps > FAQ1`) if the answer genuinely depends on them. Check that each referenced item exists and is supported; do not test mere FAQ trivia.
 - Ask about meaning, not wording. Do not copy sentences from the document into the question, so that the receiver cannot answer by matching words.
 
 Rules for multiple choice questions:

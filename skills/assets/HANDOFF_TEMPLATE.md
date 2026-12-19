@@ -17,16 +17,14 @@ Mark progress that no source confirms as "(reported, not verified)".
 - **Date:** YYYY-MM-DD
 - **Scope:** <one sentence on what is handed off, plus the branch or paths>
 
-<!-- 
-Short, source-backed preview of the first 1-3 items in Next Steps.
-Do not create extra assignments or claim an action is agreed when it is only suggested.
-Omit actions without enough evidence; use Open Questions for important gaps.
--->
-
-**Start Here — First Actions**
-1. <specific first action and where to start> (Source: <source>)
-2. <specific next action, if supported> (Source: <source>)
-3. <specific verification or follow-up, if supported> (Source: <source>)
+<!-- OPTIONAL QUICK START: Include only when at least one source-backed Next Step exists.
+Use 1-3 concrete actions (not necessarily three), each previewing a corresponding
+Next Steps item with the same evidence. If no action is supported, omit the
+entire Quick Start block and place important gaps in Open Questions.
+Delete unused numbered placeholders; do not invent tasks. -->
+**Quick Start**
+1. <first action, including where to start> (Source: <source>)
+<!-- Add action 2 and/or 3 ONLY if supported by Next Steps. -->
 
 ## Decisions
 
@@ -42,30 +40,37 @@ Omit actions without enough evidence; use Open Questions for important gaps.
 
 ## Current Status
 
-<!-- 
-Optional. Include a brief `### Development Conventions` subsection only
-when conventions materially affect the handoff and are supported by a source.
-Examples: branch/PR process, test command, setup instructions, formatting rules.
-Do not invent conventions or assume the receiver already knows GitHub jargon.
-If a required convention is unknown, ask about it in Open Questions instead. 
--->
 - <current state, known bugs or blockers> (Source: <source>)
+
+<!-- 
+OPTIONAL SUBSECTION, AFTER Current Status content, only if relevant and documented.
+If included, insert this exact structure BELOW the Current Status items:
+### Development Conventions
+- **DC1.** <documented rule, setup instruction, or verification command> (Source: <source>)
+- **DC2.** <another documented convention, only if useful> (Source: <source>)
+Use stable DC1, DC2, ... IDs so a quiz can cite 'Current Status > DC1'.
+Omit the subsection if no supported convention matters to this handoff.
+Do not invent commands, team rules, or contacts.
+-->
 
 ## Next Steps
 
-<!-- 
-Optional. Include a short `### FAQ` subsection within Next Steps only
-for useful, source-backed answers such as:
-- Who can help with component X? (only if the source names a contact)
-- Where is the relevant documentation or configuration?
-- How do I verify that this change worked?
-- What failed before, and what should I avoid repeating?
-Cite each answer. Do not infer ownership from Git commit authorship.
-If a question is important but its answer is unsupported, put it in Open Questions,
-not in FAQ. FAQ is practical reference material; it is not the receiver's Quiz.
-Keep the seven existing `##` section headings unchanged.
--->
 1. <what the receiver should do first>
+
+<!-- 
+OPTIONAL SUBSECTION, AFTER the Next Steps list, only when useful answers
+are supported by evidence. If included, insert this exact structure BELOW
+the numbered Next Steps items:
+### FAQ
+- **FAQ1. Q:** <practical question about where to find help, how to verify, etc.>
+  **A:** <concise, evidence-backed answer> (Source: <source>)
+- **FAQ2. Q:** <another practical question, only if useful and supported>
+  **A:** <concise, evidence-backed answer> (Source: <source>)
+Use stable FAQ1, FAQ2, ... IDs so a quiz can cite 'Next Steps > FAQ1'.
+Omit the subsection if no reliable, useful Q&A is available.
+Do not restate Next Steps or Decisions merely to fill space.
+Send important unanswered questions to Open Questions instead.
+-->
 
 ## Open Questions
 

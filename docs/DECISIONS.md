@@ -205,8 +205,8 @@ After #53, the next code steward is Freddy.
 **Alternative rejected:** Originally, Luke decided to create `assets/` under each skill, then put the template file under such directory. This decision is rejected since it increased the potential inconsistency if the template file is changed.
 **Led by:** Luke
 
-## 2026-12-19 - Improve handoff usability with Quick Start, FAQ, and development guidance
-**What:** Updated `skills/transfer-prepare/SKILL.md`, `skills/transfer-review/SKILL.md`, and the shared `HANDOFF_TEMPLATE.md` to improve handoff usability based on user testing feedback. The handoff now includes a Quick Start section highlighting the receiver's first actions, source-backed FAQs for common questions, and development conventions when available. `transfer-review` also checks these additions for missing sources, outdated information, and inconsistencies. The original seven main sections remain unchanged.
-**Why:** User testing showed that receivers may struggle to identify their next steps, find relevant information, or understand project conventions. These improvements help receivers start working more quickly and reduce unnecessary clarification questions while keeping the handoff concise and verifiable.
-**Alternative rejected:** Adding FAQ and development guidance as new main sections, which would require changes to the existing template structure and other skills. Allowing AI to generate FAQ answers without supporting evidence, which could introduce incorrect or misleading information.
+## 2026-12-19 - Improve handoff usability with source-backed Quick Start and FAQ
+**What:** Updated the shared handoff template, `transfer-prepare`, and `transfer-review` to allow a concise optional Quick Start (1-3 evidenced actions), optional numbered Development Conventions and FAQ items, and review checks for evidence, relevance, and consistency. Updated `transfer-quiz`, README, SKILL_INDEX, and PROMPT_CARD to document and cite the optional items. The seven main handoff sections remain unchanged.
+**Why:** External user feedback asked for easier next steps, FAQs, and development guidance, while also noting that a shorter handoff can be easier to read. Optional, source-backed information makes a handoff more actionable without inventing facts or unnecessarily lengthening it.
+**Alternative rejected:** Requiring three Quick Start actions or a FAQ for every handoff, generating unsupported answers, and adding new top-level sections that would break existing consumers of the template.
 **Led by:** Che-Wei

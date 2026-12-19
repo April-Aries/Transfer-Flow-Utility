@@ -46,6 +46,9 @@ Check:
   - Flag questions marked as resolved without sufficient explanation or supporting evidence. 
 - Review Record contains the required fields.
 - The Quiz section exists. Its format is checked in Step 5.
+- If present, `**Quick Start**` is directly after the header and contains 1-3 actions; it is not an eighth main `##` section.
+- If present, `### Development Conventions` follows the Current Status content, and `### FAQ` follows the Next Steps list. Both remain within their parent sections and use `DC1`, `FAQ1`, ... identifiers.
+- Flag empty optional sections, unused placeholders, missing item IDs, or optional content inserted before its parent's actual content. Do not flag an omitted optional subsection.
 
 Note:
 - Report missing sections, incorrect formatting, or inconsistent identifiers.
@@ -91,13 +94,17 @@ Check for:
 - Unverified completion claims.
 - Missing known bugs, blockers, or dependencies.
 - Vague or incomplete next steps.
-- Start Here actions that disagree with Next Steps or imply work the team never agreed to do.
 - FAQ answers, support contacts, development conventions, or verification commands that lack sources, are outdated, or could mislead the receiver. FAQ is not the Quiz; it is reference information.
 - Important known failed attempts and verification steps that the receiver needs but the handoff omits.
 - Conflicting information across sources or sections.
 - Open Questions that appear resolved without evidence.
 - Important information in the available sources that was omitted from the handoff.
 - Unnecessary exposure of sensitive information or API keys.
+- Quick Start actions unsupported by, inconsistent with, or missing citations from Next Steps; or more than three items.
+- FAQ items or Development Conventions without reliable sources, invalid or outdated contacts/commands, or answers that present speculation as a fact.
+- Repeated or overly long passages: the same fact should not be restated across Decisions, Current Status, Next Steps, and FAQ unless repetition is necessary; Quick Start is only a brief preview.
+- Essential GitHub/PR or project-specific terms that are not explained sufficiently for the receiver's stated background. If the receiver's experience is unknown, flag only jargon that would materially block the first action; do not demand generic glossary text.
+- Verify that `Current Status > DC1` and `Next Steps > FAQ1` citations, if used by the Quiz, refer to actual supported items.
 
 For each potential issue:
 - Explain what is unclear or potentially incorrect.
