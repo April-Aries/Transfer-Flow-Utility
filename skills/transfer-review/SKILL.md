@@ -91,9 +91,6 @@ Check for:
 - Unverified completion claims.
 - Missing known bugs, blockers, or dependencies.
 - Vague or incomplete next steps.
-- Start Here actions that disagree with Next Steps or imply work the team never agreed to do.
-- FAQ answers, support contacts, development conventions, or verification commands that lack sources, are outdated, or could mislead the receiver. FAQ is not the Quiz; it is reference information.
-- Important known failed attempts and verification steps that the receiver needs but the handoff omits.
 - Conflicting information across sources or sections.
 - Open Questions that appear resolved without evidence.
 - Important information in the available sources that was omitted from the handoff.
@@ -124,7 +121,6 @@ Check:
 Note:
 - If a question depends on missing or conflicting information, flag it for revision.
 - If you cannot check an answer against the document and its sources, report that its correctness was not verified.
-- A practical FAQ is not the formal Quiz; do not count FAQ entries as Quiz questions or require the Quiz to test every FAQ item.
 
 ### Step 6: Display review findings
 

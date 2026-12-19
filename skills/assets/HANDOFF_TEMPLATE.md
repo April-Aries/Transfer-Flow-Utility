@@ -17,17 +17,6 @@ Mark progress that no source confirms as "(reported, not verified)".
 - **Date:** YYYY-MM-DD
 - **Scope:** <one sentence on what is handed off, plus the branch or paths>
 
-<!-- 
-Short, source-backed preview of the first 1-3 items in Next Steps.
-Do not create extra assignments or claim an action is agreed when it is only suggested.
-Omit actions without enough evidence; use Open Questions for important gaps.
--->
-
-**Start Here — First Actions**
-1. <specific first action and where to start> (Source: <source>)
-2. <specific next action, if supported> (Source: <source>)
-3. <specific verification or follow-up, if supported> (Source: <source>)
-
 ## Decisions
 
 ### D1. <what was decided>
@@ -43,29 +32,10 @@ Omit actions without enough evidence; use Open Questions for important gaps.
 ## Current Status
 
 - <current state, known bugs or blockers> (Source: <source>)
-<!-- 
-Optional. Include a brief `### Development Conventions` subsection only
-when conventions materially affect the handoff and are supported by a source.
-Examples: branch/PR process, test command, setup instructions, formatting rules.
-Do not invent conventions or assume the receiver already knows GitHub jargon.
-If a required convention is unknown, ask about it in Open Questions instead. 
--->
 
 ## Next Steps
 
 1. <what the receiver should do first>
-<!-- 
-Optional. Include a short `### FAQ` subsection within Next Steps only
-for useful, source-backed answers such as:
-- Who can help with component X? (only if the source names a contact)
-- Where is the relevant documentation or configuration?
-- How do I verify that this change worked?
-- What failed before, and what should I avoid repeating?
-Cite each answer. Do not infer ownership from Git commit authorship.
-If a question is important but its answer is unsupported, put it in Open Questions,
-not in FAQ. FAQ is practical reference material; it is not the receiver's Quiz.
-Keep the seven existing `##` section headings unchanged.
--->
 
 ## Open Questions
 
