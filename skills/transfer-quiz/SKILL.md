@@ -20,8 +20,9 @@ Before looking for a document, check the user's request for an explicit mode. If
    - If the user names a file, use it. If the user names a PR, use the handoff files that the PR changes (`gh pr view <n> --json files`).
    - Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. If no file is found, list all files in `handoffs/` instead.
    - If exactly one file is found, tell the user which file you are using. If several are found, ask the user which one. If there are no handoff files at all, tell the user to create one first, for example with `transfer-prepare`, and stop.
-2. Read the whole document before doing anything else. Its structure follows `skills/assets/HANDOFF_TEMPLATE.md`.
-3. Use the requested supported mode. If none was specified, use the user's stated role or determine it from the document. Apply the role and readiness checks in either case:
+2. Make sure the local document is the latest version, because the other participant may have pushed changes. If the current branch has a PR or an upstream branch, run `git fetch` and check with `git status -sb` whether the local branch is behind. If it is, tell the user and run `git pull` only after the user agrees. If the user declines, continue with the local version and say so.
+3. Read the whole document before doing anything else. Its structure follows `skills/assets/HANDOFF_TEMPLATE.md`.
+4. Use the requested supported mode. If none was specified, use the user's stated role or determine it from the document. Apply the role and readiness checks in either case:
    - Compare the user's name (`git config user.name`) with the **Giver** and **Receiver** fields.
    - If the Quiz section still says `Pending`, only Generate mode can run. If the user is the receiver, tell them that the giver has not written the quiz yet, and stop.
    - Tell the user in one line which mode you chose and why, then continue. If you still cannot tell whether the user is the giver or the receiver, ask. Do not guess.
@@ -75,6 +76,7 @@ Rules for multiple choice questions:
 
 - 3 or 4 real options, exactly one correct, plus a last option `I'm not sure`.
 - Wrong options must be plausible. Good sources are rejected alternatives from the Decisions section and likely misreadings of the document.
+- Make the options alike in length, detail, and tone, so that the correct option cannot be spotted without reading the document. The correct option must not be the only long, specific, or reasonable one, and must not repeat the document's wording when the other options do not.
 - Do not use "All of the above" or "None of the above".
 - Vary the position of the correct option across questions.
 
@@ -101,9 +103,9 @@ The giver decides what the right answers are. Check your draft answer key agains
 Run this when the giver has changed the document, for example after a receiver's quiz exposed an unclear part.
 
 1. Find which questions are affected by the change. Look at the latest **Quiz result** in the Review Record section to see which questions were sent back to the giver.
-2. Rewrite only the affected questions, and add new questions only if the change added an important new point. Keep the total between 2 and 5, with at least one question on the Why and one on the What.
+2. Rewrite only the affected questions, and add new questions only if the change added an important new point. A rewritten question keeps testing the point it tested before, unless the giver agrees to drop that point. Keep the total between 2 and 5, with at least one question on the Why and one on the What.
 3. Increase the quiz revision number by one, and set the `Revision` of each changed or new question to the new number. Do not change the revision of untouched questions.
-4. Review with the giver and write, as in G5 steps 1-4.
+4. Review with the giver and write, as in G5 steps 1-4. When you show the full quiz, tell the giver, for each changed question, what point it tested before and what it tests now, and ask whether the revision drops any important point.
 5. Tell the giver the next step. If the handoff PR is not open yet and the giver has already run `transfer-review`, tell the giver to commit, push, and open the PR, without running `transfer-review` again. Otherwise, follow G5 step 5.
 
 ## Take mode (receiver)
@@ -114,7 +116,7 @@ Run this when the giver has changed the document, for example after a receiver's
 2. Ask the receiver whether they have read the whole handoff document. If not, ask them to read it first. They may keep the document open while answering. The quiz checks understanding, not memory.
 3. Decide which questions to give:
    - If the Review Record section has no Quiz result yet, give every question.
-   - If it has a previous Quiz result, give only the questions that were not passed in that result, and the questions whose `Revision` is higher than the revision recorded in that result.
+   - If it has a previous Quiz result, use the latest one. Give only the questions that were not passed in it, and the questions whose `Revision` is higher than the revision recorded in it.
 4. Read the answer key yourself. **Never show the answer key, the correct options, or the sources to the receiver before they have answered.**
 
 ### T2. Give the quiz
@@ -165,7 +167,7 @@ Do not explain an unclear point to the receiver as if the receiver made the mist
 ### T5. Record the result
 
 1. Add a Quiz result to the **Review Record** section using the format in [Quiz result format](#quiz-result-format). Do not change any other section of the document, and do not remove earlier Quiz results.
-2. The quiz is **passed** only if every given question is either correct on the first answer or passed after explanation. If any question was sent to the giver, the status is **Waiting for giver**.
+2. The status covers every question in the quiz, not only the ones given this time. The quiz is **passed** only if every question is correct on the first answer, passed after explanation, or passed earlier and not revised since. If any question was sent to the giver, the status is **Waiting for giver**.
 3. Tell the receiver to commit and push the result to the handoff PR. Do not commit or push unless the receiver asks you to.
 4. Tell the receiver the next step:
    - **Passed:** the receiver may approve the PR when they have no other questions. Approving is the receiver's decision.
@@ -219,7 +221,7 @@ In your own words, what must you check before you run the next training job, and
 
 ## Quiz result format
 
-Add one block per quiz attempt at the end of the Review Record section.
+Add one block per quiz attempt at the end of the Review Record section. List every question of the quiz, so that the latest block shows the whole state. For a question not given in this attempt because it passed earlier, write `-` as the first answer and `Passed earlier (revision N)` as the outcome, where N is the quiz revision of the attempt in which it passed.
 
 ````markdown
 ### Quiz result: 2026-11-02

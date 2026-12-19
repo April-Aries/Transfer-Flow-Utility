@@ -126,6 +126,7 @@ Check:
 - The quiz follows the rules for questions and the Quiz format in `skills/transfer-quiz/SKILL.md`, such as the number of questions, topics, question types, and the answer key.
 - Questions are related to the handoff's WHY and WHAT.
 - Questions are clear and understandable.
+- Multiple choice questions cannot be answered without the document, for example because the correct option is the only long, specific, or reasonable one, or because it repeats the document's wording.
 - Questions refer to valid decisions and work status.
 - Any decision identifiers referenced in the Quiz exist.
 - Questions do not rely on unresolved Open Questions or unsupported information.

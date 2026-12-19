@@ -92,6 +92,12 @@ Read `skills/assets/HANDOFF_TEMPLATE.md` at the root of the target project.
 - Check that Quick Start (when present) previews 1-3 evidenced Next Steps, that `DC` and `FAQ` items are located after their parent section's content and have valid citations, and that optional sections contain no empty placeholders. Check that the document is concise and avoids redundant facts.
 - If the receiver's familiarity with relevant tooling is unknown and jargon could block the first action, include a single background question with the consolidated post-draft questions. Otherwise do not ask it again or make it mandatory.
 - Cross-check claims against the available materials, including the giver's statements. Keep unresolved conflicts in Open Questions rather than changing the draft merely to agree with the giver.
+- Check which cited files the receiver cannot see as cited, because the receiver reads them from the pushed branch. List them for the giver with the reason for each:
+  - Not tracked by Git: `git ls-files --error-unmatch <path>` fails.
+  - Local version differs from the upstream branch, because of uncommitted or unpushed changes: `git diff --quiet @{u} -- <path>` fails.
+  - If the current branch has no upstream branch yet, say that the receiver cannot see any cited file until the branch is pushed.
+
+  The giver decides whether to commit and push them with the handoff document. Do not commit or push them yourself.
 - Present the draft's location, then ask the outstanding handoff-relevant questions together in one message. Reuse the Open Questions identifiers and avoid duplicate questions. Ask for missing identities only if the user has not already said they are undecided; do not ask for the already-established scope again. Ask the giver to review the draft, correct errors, and supply missing information; leave unanswered items unresolved rather than repeatedly prompting during the initial draft.
 - Explain the next step: the giver can edit the draft by hand, or give the corrections and answers to the agent, which then continues in [Update mode](#update-mode) on the same file. After the draft is corrected, suggest running `transfer-quiz` to generate the quiz before opening a handoff PR for the receiver to review. Do not generate the quiz or open the PR yourself.
 
@@ -100,6 +106,8 @@ Read `skills/assets/HANDOFF_TEMPLATE.md` at the root of the target project.
 Use this mode both before the PR, when the giver corrects the draft and answers Open Questions, and after the PR is opened, when the giver answers the receiver's questions. Preserve the scope recorded in the existing handoff; do not show the four scope choices again unless the giver explicitly requests a scope change. Always edit the existing document. Never regenerate it.
 
 ### U1. Collect the items to handle
+First make sure the local document is the latest version, because the receiver may have pushed a Quiz result. If the current branch has a PR or an upstream branch, run `git fetch` and check with `git status -sb` whether the local branch is behind. If it is, tell the user and run `git pull` only after the user agrees. If the user declines, continue with the local version and say so.
+
 Read the document and `skills/assets/HANDOFF_TEMPLATE.md` at the root of the target project. Then collect:
 
 - Corrections and answers that the giver gives in the request or the conversation.
@@ -111,12 +119,13 @@ Read the document and `skills/assets/HANDOFF_TEMPLATE.md` at the root of the tar
 - For each item without an answer from the giver, look for the answer in the sources, following the rules in [C2](#c2-inspect-the-project-and-materials).
 - Present all items in one message, each with an identifier (the Open Question ID, or the comment author and link). For each item, show the giver's answer, or the answer found with its source for the giver to confirm, or a question for the giver. The giver may skip items in this update.
 - Never write an answer that the giver did not give and no source supports. If the giver cannot answer an item yet, it stays as, or becomes, an unchecked Open Question.
+- When no source answers an item, ask the giver. Do not draft an answer or a decision for the giver to accept. If the sources mention different options, you may list them, each with its source.
 
 ### U3. Edit the document in place
 
 - Change only the parts that the items affect. Do not reorder sections or rewrite unaffected text. Keep existing identifiers such as `D1` and `OQ1`. New decisions and Open Questions take the next unused number.
 - Write each answer into the related section with its source: `giver` for the giver's own words, or the cited source. For a resolved Open Question, change `- [ ]` to `- [x]` and add the answer after the question, as the comment in the template's Open Questions section says: `- [x] **OQ1.** <question> Answer: <answer> (Source: <source>)`.
-- When the giver says an item is wrong, replace it. Do not keep the wrong version next to the correction. When the correction conflicts with a source, keep each claim with its source as an Open Question, as in [C4](#c4-check-and-present-the-draft).
+- When the giver says an item is wrong, replace it. Do not keep the wrong version next to the correction. When the correction conflicts with a source, show the giver that source before writing and ask which is right. If the giver confirms the correction, replace the item, cite `giver`, and name the source it replaces. If the giver is not sure, leave the item unchanged and keep each claim with its source as an Open Question, as in [C4](#c4-check-and-present-the-draft).
 - A receiver's question that the giver cannot answer yet becomes a new unchecked Open Question that links to the comment.
 - When an answer relies on a newer commit than the version recorded in Scope or Current Status, update the recorded version.
 - If a confirmed change affects Next Steps, Quick Start, FAQ, or Development Conventions, update the corresponding source-backed items together. Preserve unchanged `DC` and `FAQ` IDs; assign new IDs to new items. Do not let Quick Start or FAQ retain outdated information.
@@ -125,7 +134,7 @@ Read the document and `skills/assets/HANDOFF_TEMPLATE.md` at the root of the tar
 
 ### U4. Reply to the receiver and present the next step
 
-- For each PR comment handled, draft a reply that says what changed and where, for example "Added the reason to D2", or that the question is now an Open Question. Show all drafts together.
+- For each PR comment handled, draft a reply that says what changed and where, for example "Added the reason to D2", or that the question is now an Open Question. Write only the giver's answer and what changed in the document; do not add other claims. Show all drafts together.
 - Explain the next step: if the Quiz section already has questions, run `transfer-quiz` to revise only the affected questions; then commit and push the document. Do not run the quiz, commit, or push yourself.
 - Post the replies only after the giver confirms them and says the updated document is pushed, so the receiver can see the change. Reply to an inline comment with `gh api -X POST repos/{owner}/{repo}/pulls/<n>/comments/<comment id>/replies -f body=<text>`, and to other comments with `gh pr comment <n> --body-file <file>`. If `gh` is not available, give the giver the text to post.
 
