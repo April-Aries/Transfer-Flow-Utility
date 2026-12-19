@@ -45,7 +45,7 @@ Prompt: [`skills/transfer-prepare/SKILL.md`](../skills/transfer-prepare/SKILL.md
 
 - Look for an existing handoff document first, pick Create or Update mode, and tell the giver which one.
 - Use the scope the giver states or the request makes clear. If it is still unclear, ask once before drafting: the scope is the only question asked before the draft. For an Overall handoff, summarize by major component and point to the decision log instead of copying it.
-- Draft first, then ask all open questions in one message. List the cited files that are not tracked by Git, because the receiver cannot see them in the PR. Write `Unknown` for a giver or receiver that is not given, instead of guessing from Git authorship.
+- Draft first, then ask all open questions in one message. List the cited files that the receiver cannot see on the pushed branch: files not tracked by Git, and files with changes that are not committed or pushed. Write `Unknown` for a giver or receiver that is not given, instead of guessing from Git authorship.
 - Pair every fact with its source in the template's formats. Record the inspected branch, HEAD commit, and whether uncommitted changes are included.
 - Ignore commits and messages that are not about the handoff.
 - Tell reported progress, code observations, and execution results apart. Do not claim that something runs unless a result shows it.

@@ -81,7 +81,12 @@ Read `skills/assets/HANDOFF_TEMPLATE.md` at the root of the target project.
 
 - Check that the draft follows the shared template and that factual claims cite their sources.
 - Cross-check claims against the available materials, including the giver's statements. Keep unresolved conflicts in Open Questions rather than changing the draft merely to agree with the giver.
-- Check which cited files are not tracked by Git (`git ls-files --error-unmatch <path>` fails for them). The receiver cannot open these files in the PR. List them for the giver, who decides whether to commit them with the handoff document.
+- Check which cited files the receiver cannot see as cited, because the receiver reads them from the pushed branch. List them for the giver with the reason for each:
+  - Not tracked by Git: `git ls-files --error-unmatch <path>` fails.
+  - Local version differs from the upstream branch, because of uncommitted or unpushed changes: `git diff --quiet @{u} -- <path>` fails.
+  - If the current branch has no upstream branch yet, say that the receiver cannot see any cited file until the branch is pushed.
+
+  The giver decides whether to commit and push them with the handoff document. Do not commit or push them yourself.
 - Present the draft's location, then ask the outstanding handoff-relevant questions together in one message. Reuse the Open Questions identifiers and avoid duplicate questions. Ask for missing identities only if the user has not already said they are undecided; do not ask for the already-established scope again. Ask the giver to review the draft, correct errors, and supply missing information; leave unanswered items unresolved rather than repeatedly prompting during the initial draft.
 - Explain the next step: the giver can edit the draft by hand, or give the corrections and answers to the agent, which then continues in [Update mode](#update-mode) on the same file. After the draft is corrected, suggest running `transfer-quiz` to generate the quiz before opening a handoff PR for the receiver to review. Do not generate the quiz or open the PR yourself.
 
