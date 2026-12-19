@@ -23,6 +23,8 @@ description: Review a handoff document before the receiver sees it. It checks th
 
 ### Step 1: Identify the review scope
 
+Before locating any document, check whether the user explicitly requested an unsupported execution mode. This skill has one standard review workflow and no named modes. If asked for another mode, explain this and stop without starting a review. A request to focus on a particular topic or use a different response format is still a standard review.
+
 1. Find the handoff document:
    - If the user names a file, use it.
    - Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. If no file is found, list all files in `handoffs/` instead.
@@ -34,6 +36,8 @@ Note:
 - If the Quiz section is still Pending, continue reviewing the other sections but report that Quiz review has not been completed.
 
 ### Step 2: Check document structure
+
+Read Markdown as UTF-8 unless the project specifies another encoding. Terminal output can garble valid punctuation even with explicit UTF-8 reads. Before reporting any apparent corruption, inspect the original file's bytes or numeric Unicode values at that location (in PowerShell, use `Get-Content -Encoding UTF8` and convert the affected characters to integers with `[int][char]`). Rereading displayed text is insufficient. Omit display-only artifacts. If file-level verification is unavailable, state the limitation without claiming a defect or recommending an edit.
 
 Compare the handoff document against the actual `skills/assets/HANDOFF_TEMPLATE.md`.
 

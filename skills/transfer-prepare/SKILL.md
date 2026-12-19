@@ -20,7 +20,9 @@ Help the giver hand off both Why (decisions and their reasons) and What (complet
 
 ## Choose the mode
 
-Before anything else, look for an existing handoff document for this handoff:
+If the user explicitly names a source branch, commit, file, or directory as the handoff scope, validate it before selecting a document or mode. Resolve the requested revision first and check paths in that version (the current working tree by default). If any target is missing or cannot be verified, explain which target and why, ask for a valid scope or the missing evidence, and stop without creating or updating a handoff. Do not apply this path check to feature names or a proposed output filename.
+
+Look for an existing handoff document for this handoff:
 
 1. If the user names a handoff file, use it.
 2. Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. Keep only the files whose header matches the requested scope, giver, or receiver, when the request names them.
@@ -64,7 +66,8 @@ Start with the project directory structure and README. Then inspect documents, s
 - Treat PR status, review status, and ownership mentioned in commits or documents as historical records. Include the source date or commit and state that current status is unverified unless independently supported by current evidence. Local remote-tracking refs reflect the last fetch, not necessarily the current remote state.
 - Distinguish completed work from unfinished work. Mark progress that no source confirms as "(reported, not verified)".
 - Distinguish documented claims, observations from source code or skill instructions, and execution results. A README claim or an implementation's presence does not prove that a feature runs successfully. Describe execution as successful only when an available execution or test result supports that claim, citing the result and its version or scope when known. Otherwise, state that execution has not been verified for the inspected state.
-- Do not infer a decision's reason or rejected alternatives from code alone. Write `Rejected: Unknown` unless a source documents the rejected alternative. List missing reasons and other handoff-relevant gaps as Open Questions rather than guessing.
+- For each decision, check the project's decision log (including `docs/DECISIONS.md` when present), relevant documentation, and available Git history for the scoped work. Even for a file-specific handoff, trace changes to the approach beyond the named file. Cite the effective decision and its reason, and record any rejected or superseded approach and the documented reason it was dropped in **Rejected**.
+- Never infer reasons from code alone. Use `Rejected: Unknown` only if those checks reveal no alternative. If an alternative is known but its reason is missing, name the alternative and mark the reason unknown. Put material gaps in Open Questions.
 - Include a decision and its reason in Decisions only when evidence establishes that they apply to the primary version. Do not transfer a rationale from a different implementation merely because the feature or file name matches. If applicability is uncertain and matters to the handoff, describe it in Open Questions rather than presenting it as an adopted decision.
 - If sources conflict, preserve each claim with its source for the giver to clarify.
 

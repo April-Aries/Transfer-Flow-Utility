@@ -77,6 +77,8 @@ To check the install, start a new session of your agent in the project root and 
 
 Start the agent in the root of the project. In Claude Code, call a skill with `/transfer-prepare`. In Codex, mention it with `$transfer-prepare`. You can also describe the task in plain words, for example "prepare a handoff for the data loader", and the agent picks the skill.
 
+If a named source path or Git revision cannot be verified, `transfer-prepare` asks you to clarify before writing. It checks the decision history for earlier approaches and why they changed. `transfer-quiz` supports Generate and Take. `transfer-review` has one standard workflow. Both stop if you explicitly request an unsupported mode.
+
 ### Complete workflow
 
 In Claude Code, start with `/transfer-flow Hand off the data loader work to Alice. Chat log: notes/chat-2026-11.txt.` In Codex, use `$transfer-flow` with the same request.

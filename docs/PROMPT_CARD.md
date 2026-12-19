@@ -49,6 +49,7 @@ Prompt: [`skills/transfer-prepare/SKILL.md`](../skills/transfer-prepare/SKILL.md
 - Pair every fact with its source in the template's formats. Record the inspected branch, HEAD commit, and whether uncommitted changes are included.
 - Ignore commits and messages that are not about the handoff.
 - Tell reported progress, code observations, and execution results apart. Do not claim that something runs unless a result shows it.
+- Verify explicit paths at the selected revision and stop on missing or unverifiable targets before creating or updating a document. Trace decisions through the decision log, scoped documentation and available history, including why earlier approaches were dropped.
 - When a reason or rejected alternative is missing, write `Unknown` or add an Open Question instead of guessing. When sources conflict, list every claim with its source and do not pick one.
 - Label its own suggestions in Next Steps as "Suggested, not agreed".
 - Keep the handoff concise: Quick Start mirrors 1-3 supported Next Steps; optional `Current Status > DC1` conventions and `Next Steps > FAQ1` answers have sources and do not duplicate existing content. Missing answers stay in Open Questions.
@@ -68,6 +69,8 @@ Prompt: [`skills/transfer-quiz/SKILL.md`](../skills/transfer-quiz/SKILL.md)
 | **Run by** | The giver (Generate mode) after correcting the draft and after each later change; the receiver (Take mode) after reading the document. |
 | **Input** | The handoff document. |
 | **Output** | Generate mode: the Quiz section, with an answer key in a `<details>` block. Take mode: a Quiz result in the Review Record (`Passed` or `Waiting for giver`), and PR comments for the giver. |
+
+Before document lookup, reject unsupported explicit modes and stop. Infer Generate or Take only when no mode is specified.
 
 **What it is told to do: Generate mode**
 
@@ -103,7 +106,8 @@ Prompt: [`skills/transfer-review/SKILL.md`](../skills/transfer-review/SKILL.md)
 
 **What it is told to do**
 
-- Find the handoff document the same way as the other skills, and check the structure against the actual template file.
+- Reject unsupported execution modes before document lookup. Review has a single workflow.
+- Find the handoff document the same way as the other skills, and check the structure against the actual template file. Verify apparent text corruption using the explicit file encoding before reporting it.
 - Check that each cited source exists and supports its claim. Classify each claim as Supported, Unsupported, or Not verified, and prefer Not verified when the evidence is insufficient. A commit message alone does not prove that a feature works.
 - Look for decisions without reasons, unverified completion claims, missing blockers, vague next steps, Open Questions marked resolved without an answer, and exposed secrets.
 - Check optional Quick Start, Development Conventions and FAQ placement, numbering, citations, relevance and consistency; flag excessive duplication and unexplained critical jargon when relevant to the receiver. Do not require optional content when evidence is missing.
