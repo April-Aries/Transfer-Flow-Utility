@@ -1,4 +1,4 @@
-# Draft Evaluation Plan
+# Evaluation Plan
 
 ## Problem Grounding
 
@@ -16,7 +16,7 @@
 - The receiving member would correctly describe the decisions behind the work, the reasons for them, the current status, and the next step.
 - The receiving member would need fewer clarification questions to reach that understanding.
 
-## Evaluation Plan Draft
+## Evaluation Plan
 
 ### Success Definition
 
@@ -24,7 +24,9 @@ We will know our tool works if, compared with the baseline condition, the receiv
 
 ### Target Users
 
-- **Who:** Four university students outside our team who have worked on a course team project, tested as two pairs. In each pair, one person acts as the giver and the other as the receiver.
+- **Who:**
+    1. Four students from Yuan Ze University (YZU), tested as two pairs. In each pair, one person acts as the giver and the other as the receiver, using Transfer-Flow-Utility as the testing project.
+    2. Four university students outside our team who have worked on a course team project, tested as two pairs. In each pair, one person acts as the giver and the other as the receiver.
 - **How we will reach them:** Through our personal networks, such as classmates from other courses and friends in other departments, starting with the people we interviewed for the Problem Statement if they are willing. Each team member is responsible for inviting at least one participant.
 
 ### Method
@@ -33,14 +35,14 @@ We will know our tool works if, compared with the baseline condition, the receiv
 
 | Pair | Session 1 | Session 2 |
 |---|---|---|
-| Pair 1 | Scenario X, baseline | Scenario Y, with tool |
-| Pair 2 | Scenario X, with tool | Scenario Y, baseline |
+| Pair 1 (YZU) | baseline | with tool |
+| Pair 2 | with tool | baseline |
 
-**Materials.** We will prepare two simulated project scenarios of similar size and difficulty. Each scenario includes chat history, Git history, and notes, and contains a fixed answer key: the decisions and their reasons, the completed work, the current status, and the next step.
+**Materials.** We will use Transfer Flow Utility as the testing project, includes code base, git history, documents, the decisions and their reasons, the completed work, the current status, and the next step.
 
 **Procedure for each session**
 
-1. The giver studies the scenario materials so they can act as the person who did the work.
+1. The giver studies the materials so they can act as the person who did the work.
 2. The giver hands off the work to the receiver, with or without the tool.
 3. The receiver answers a short quiz about the decisions, reasons, status, and next step, without help from the giver.
 4. Both participants rate how easy the handoff was to communicate and understand, on a scale from 1 (very hard) to 5 (very easy).
@@ -59,11 +61,16 @@ We will know our tool works if, compared with the baseline condition, the receiv
 
 | Week | Activity |
 |---|---|
-| 9-12 | Build the tool; prepare the two scenarios and the quiz |
+| 9-12 | Build the tool; prepare the scenario and the quiz |
 | 11-12 | Invite participants and schedule sessions |
 | 12 | Pilot run with team members to fix problems in the materials |
 | 13-14 | Run the sessions with both pairs |
 | 15 | Analyze the results and report them in CP3 |
+
+### Limitation
+
+- Transfer-Flow-Utility is a no-code project. The evaluation performance may not reveal the scenario with a heavy code base.
+- Both pair are not fair evaluation. Asking 2 test-takers to complete 2 sessions is unfair to the first session since the test-takers know the project in the first session. Asking 4 test-takers to complete 2 separate sessions is unfair since different test-takers have different understanding to the same project.
 
 ### Minimum Evidence Threshold
 

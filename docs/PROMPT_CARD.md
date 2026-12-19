@@ -39,7 +39,7 @@ Prompt: [`skills/transfer-prepare/SKILL.md`](../skills/transfer-prepare/SKILL.md
 | **Purpose** | Draft a handoff document that covers both the Why and the What, so the giver does not start from a blank page, and keep that same document up to date as the giver corrects it and answers the receiver's questions. |
 | **Run by** | The giver, at the start of a handoff (Create mode), and after each round of corrections or receiver questions (Update mode). |
 | **Input** | From the giver: the handoff scope (Overall, a task or feature, a branch or commit, or files and directories), and who the giver and the receiver are. Chat logs, meeting notes, documents, and the giver's notes as `.txt` or `.md` files; Git history of the related branch, commits, or paths. In Update mode, also the existing document, the giver's answers, and the receiver's comments on the PR. |
-| **Output** | Create mode: a new file `handoffs/YYYY-MM-DD-<topic>.md` with all seven template sections, and the Quiz section left as `Pending`. Update mode: changes to the same file, and draft replies to the PR comments. |
+| **Output** | Create mode: a new file `handoffs/YYYY-MM-DD-<topic>.md` with seven main sections and Quiz `Pending`; may include a short, source-backed Quick Start, Development Conventions, and FAQ when useful. Update mode: changes to the same file and draft PR replies. |
 
 **What it is told to do**
 
@@ -49,8 +49,11 @@ Prompt: [`skills/transfer-prepare/SKILL.md`](../skills/transfer-prepare/SKILL.md
 - Pair every fact with its source in the template's formats. Record the inspected branch, HEAD commit, and whether uncommitted changes are included.
 - Ignore commits and messages that are not about the handoff.
 - Tell reported progress, code observations, and execution results apart. Do not claim that something runs unless a result shows it.
+- Verify explicit paths at the selected revision and stop on missing or unverifiable targets before creating or updating a document. Trace decisions through the decision log, scoped documentation and available history, including why earlier approaches were dropped.
 - When a reason or rejected alternative is missing, write `Unknown` or add an Open Question instead of guessing. When sources conflict, list every claim with its source and do not pick one.
 - Label its own suggestions in Next Steps as "Suggested, not agreed".
+- Keep the handoff concise: Quick Start mirrors 1-3 supported Next Steps; optional `Current Status > DC1` conventions and `Next Steps > FAQ1` answers have sources and do not duplicate existing content. Missing answers stay in Open Questions.
+- Use known receiver background to explain critical tooling terms briefly. If unknown and the jargon could block the first task, ask the giver once with the post-draft questions; do not interrupt drafting or infer expertise.
 - In Create mode, stop instead of overwriting an existing file.
 - In Update mode, first check whether the local branch is behind the PR, and pull only after the giver agrees. When a correction conflicts with a source, show the giver the source and let the giver decide: replace the item, or keep both claims as an Open Question. Edit only the affected parts of the same document, keep the existing IDs, never write an answer the giver did not give and no source supports, never draft an answer for the giver to accept, and show every change before writing it. Replies to PR comments contain only the giver's answer and what changed. Post them only after the giver confirms them and has pushed the update.
 
@@ -66,6 +69,8 @@ Prompt: [`skills/transfer-quiz/SKILL.md`](../skills/transfer-quiz/SKILL.md)
 | **Run by** | The giver (Generate mode) after correcting the draft and after each later change; the receiver (Take mode) after reading the document. |
 | **Input** | The handoff document. |
 | **Output** | Generate mode: the Quiz section, with an answer key in a `<details>` block. Take mode: a Quiz result in the Review Record (`Passed` or `Waiting for giver`), and PR comments for the giver. |
+
+Before document lookup, reject unsupported explicit modes and stop. Infer Generate or Take only when no mode is specified.
 
 **Before either mode:** check whether the local branch is behind the PR, and pull only after the user agrees.
 
@@ -103,9 +108,11 @@ Prompt: [`skills/transfer-review/SKILL.md`](../skills/transfer-review/SKILL.md)
 
 **What it is told to do**
 
-- Find the handoff document the same way as the other skills, and check the structure against the actual template file.
+- Reject unsupported execution modes before document lookup. Review has a single workflow.
+- Find the handoff document the same way as the other skills, and check the structure against the actual template file. Verify apparent text corruption using the explicit file encoding before reporting it.
 - Check that each cited source exists and supports its claim. Classify each claim as Supported, Unsupported, or Not verified, and prefer Not verified when the evidence is insufficient. A commit message alone does not prove that a feature works.
 - Look for decisions without reasons, unverified completion claims, missing blockers, vague next steps, Open Questions marked resolved without an answer, and exposed secrets.
+- Check optional Quick Start, Development Conventions and FAQ placement, numbering, citations, relevance and consistency; flag excessive duplication and unexplained critical jargon when relevant to the receiver. Do not require optional content when evidence is missing.
 - Check the quiz against the rules in `transfer-quiz`, and check that its questions match the document and do not depend on unresolved Open Questions. If the quiz is still `Pending`, report that the quiz review was not done.
 - Never give `READY FOR HUMAN REVIEW` when the quiz is missing or a check could not be completed.
 - Use read-only inspection. Do not run project scripts or modify code.

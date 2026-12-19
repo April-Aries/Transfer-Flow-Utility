@@ -210,3 +210,9 @@ After #53, the next code steward is Freddy.
 **Why:** In a trial of the whole handoff on 2026-12-11, AI suggestions were recorded as the giver's own words, correct quiz options were easy to spot, and the receiver could not open some cited notes.
 **Alternative rejected:** Letting the giver accept an answer drafted by the AI (the document then cites `giver` for something the giver did not say).
 **Led by:** Eric
+
+## 2026-12-19 - Improve handoff usability with source-backed Quick Start and FAQ
+**What:** Updated the shared handoff template, `transfer-prepare`, and `transfer-review` to allow a concise optional Quick Start (1-3 evidenced actions), optional numbered Development Conventions and FAQ items, and review checks for evidence, relevance, and consistency. Updated `transfer-quiz`, README, SKILL_INDEX, and PROMPT_CARD to document and cite the optional items. The seven main handoff sections remain unchanged.
+**Why:** External user feedback asked for easier next steps, FAQs, and development guidance, while also noting that a shorter handoff can be easier to read. Optional, source-backed information makes a handoff more actionable without inventing facts or unnecessarily lengthening it.
+**Alternative rejected:** Requiring three Quick Start actions or a FAQ for every handoff, generating unsupported answers, and adding new top-level sections that would break existing consumers of the template.
+**Led by:** Che-Wei
