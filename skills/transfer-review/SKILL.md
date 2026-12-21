@@ -23,6 +23,8 @@ description: Review a handoff document before the receiver sees it. It checks th
 
 ### Step 1: Identify the review scope
 
+Before locating any document, check whether the user explicitly requested an unsupported execution mode. This skill has one standard review workflow and no named modes. If asked for another mode, explain this and stop without starting a review. A request to focus on a particular topic or use a different response format is still a standard review.
+
 1. Find the handoff document:
    - If the user names a file, use it.
    - Otherwise, list the handoff files that are untracked or have uncommitted changes (`git status --porcelain --untracked-files=all -- handoffs/`), and the handoff files changed on the current branch (`git diff --name-only origin/<base>...HEAD -- handoffs/`). `<base>` is the base branch of the current PR (`gh pr view --json baseRefName --jq .baseRefName`), or the repository's default branch if there is no PR. If no file is found, list all files in `handoffs/` instead.
@@ -35,6 +37,8 @@ Note:
 
 ### Step 2: Check document structure
 
+Read Markdown as UTF-8 unless the project specifies another encoding. Terminal output can garble valid punctuation even with explicit UTF-8 reads. Before reporting any apparent corruption, inspect the original file's bytes or numeric Unicode values at that location (in PowerShell, use `Get-Content -Encoding UTF8` and convert the affected characters to integers with `[int][char]`). Rereading displayed text is insufficient. Omit display-only artifacts. If file-level verification is unavailable, state the limitation without claiming a defect or recommending an edit.
+
 Compare the handoff document against the actual `skills/assets/HANDOFF_TEMPLATE.md`.
 
 Check:
@@ -46,6 +50,9 @@ Check:
   - Flag questions marked as resolved without sufficient explanation or supporting evidence. 
 - Review Record contains the required fields.
 - The Quiz section exists. Its format is checked in Step 5.
+- If present, `**Quick Start**` is directly after the header and contains 1-3 actions; it is not an eighth main `##` section.
+- If present, `### Development Conventions` follows the Current Status content, and `### FAQ` follows the Next Steps list. Both remain within their parent sections and use `DC1`, `FAQ1`, ... identifiers.
+- Flag empty optional sections, unused placeholders, missing item IDs, or optional content inserted before its parent's actual content. Do not flag an omitted optional subsection.
 
 Note:
 - Report missing sections, incorrect formatting, or inconsistent identifiers.
@@ -91,10 +98,17 @@ Check for:
 - Unverified completion claims.
 - Missing known bugs, blockers, or dependencies.
 - Vague or incomplete next steps.
+- FAQ answers, support contacts, development conventions, or verification commands that lack sources, are outdated, or could mislead the receiver. FAQ is not the Quiz; it is reference information.
+- Important known failed attempts and verification steps that the receiver needs but the handoff omits.
 - Conflicting information across sources or sections.
 - Open Questions that appear resolved without evidence.
 - Important information in the available sources that was omitted from the handoff.
 - Unnecessary exposure of sensitive information or API keys.
+- Quick Start actions unsupported by, inconsistent with, or missing citations from Next Steps; or more than three items.
+- FAQ items or Development Conventions without reliable sources, invalid or outdated contacts/commands, or answers that present speculation as a fact.
+- Repeated or overly long passages: the same fact should not be restated across Decisions, Current Status, Next Steps, and FAQ unless repetition is necessary; Quick Start is only a brief preview.
+- Essential GitHub/PR or project-specific terms that are not explained sufficiently for the receiver's stated background. If the receiver's experience is unknown, flag only jargon that would materially block the first action; do not demand generic glossary text.
+- Verify that `Current Status > DC1` and `Next Steps > FAQ1` citations, if used by the Quiz, refer to actual supported items.
 
 For each potential issue:
 - Explain what is unclear or potentially incorrect.
@@ -112,6 +126,7 @@ Check:
 - The quiz follows the rules for questions and the Quiz format in `skills/transfer-quiz/SKILL.md`, such as the number of questions, topics, question types, and the answer key.
 - Questions are related to the handoff's WHY and WHAT.
 - Questions are clear and understandable.
+- Multiple choice questions cannot be answered without the document, for example because the correct option is the only long, specific, or reasonable one, or because it repeats the document's wording.
 - Questions refer to valid decisions and work status.
 - Any decision identifiers referenced in the Quiz exist.
 - Questions do not rely on unresolved Open Questions or unsupported information.
@@ -121,6 +136,7 @@ Check:
 Note:
 - If a question depends on missing or conflicting information, flag it for revision.
 - If you cannot check an answer against the document and its sources, report that its correctness was not verified.
+- A practical FAQ is not the formal Quiz; do not count FAQ entries as Quiz questions or require the Quiz to test every FAQ item.
 
 ### Step 6: Display review findings
 

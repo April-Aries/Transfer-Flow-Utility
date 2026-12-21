@@ -104,15 +104,22 @@ All decisions are in [`DECISIONS.md`](https://github.com/April-Aries/Transfer-Fl
 | The skill asked for input it could find itself | It finds the document and the mode on its own ([#33](https://github.com/April-Aries/Transfer-Flow-Utility/pull/33)) |
 | There was no clear limit on explanations | At most two, and the receiver can turn to the giver at any time ([#33](https://github.com/April-Aries/Transfer-Flow-Utility/pull/33)) |
 
-**Evaluation sessions (December 2026).**
+**Evaluation sessions (2026-12-17 and 2026-12-18, [Evaluation 1](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/tests/evaluation/evaluation-1/README.md), [Evaluation 2](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/tests/evaluation/evaluation-2/README.md)).** Two receivers who are not on our team each took over the same issue twice, once from a hand-written document and once from one made with our tool. The outcome numbers are in the Evaluation section.
 
-**[TODO: what we learned about the design from Evaluation 1 and 2, in two or three sentences each]**
+| What the receivers told us | What we changed |
+|---|---|
+| Receiver 1 wanted the development conventions and who to ask about what | Optional Development Conventions and FAQ, each item with a source ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)) |
+| Receiver 2 wanted three concrete actions first, then the decision history | An optional Quick Start of one to three actions taken from Next Steps ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)) |
+| Receiver 2 preferred our tool's document for starting work, but found the shorter hand-written one easier to scan, and saw the same limit stated in several places | The document is written action-first, and each fact appears once ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)) |
+
+Evaluation 1 also showed where the giver's time goes. With our tool, writing the draft took 4 minutes instead of 50, but checking and correcting it took 23 minutes instead of 5. This fits our choice that the giver corrects a draft, but it also means checking is now the slow part. The changes in #77 came after both sessions, so no user has tried them yet.
 
 ### What changed in Phase 3
 
 - **One entry point.** Users no longer need to know which skill comes next ([#48](https://github.com/April-Aries/Transfer-Flow-Utility/pull/48)).
 - **Consistent skills.** The skills gave different instructions, so we aligned them. We also removed a `Confirmed by` field that nobody knew who should fill in. Approving the PR is now the only confirmation ([#62](https://github.com/April-Aries/Transfer-Flow-Utility/pull/62)).
 - **Fixes from an end-to-end trial.** We ran the whole handoff in a sample project, with an AI playing both people, and found seven problems. After our changes, a second run showed five fixed and two partly fixed ([#73](https://github.com/April-Aries/Transfer-Flow-Utility/pull/73)). The most important fix is that the agent had recorded its own suggestion as the giver's words, and now it asks instead. The two partly fixed problems are quiz options that give the answer away and revised questions that lose their original point. The giver still has to check for both. The model also changed between the runs, so our edits may not explain every improvement.
+- **Changes after the evaluations.** Quick Start, Development Conventions, and FAQ, described above ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)).
 
 ### What the design does not solve yet
 
@@ -133,7 +140,8 @@ All decisions are in [`DECISIONS.md`](https://github.com/April-Aries/Transfer-Fl
 > The report ends with an appendix of links: your repository and the commit you demoed, your README, DECISIONS.md, and anything else you cite.
 
 - [GitHub Repository](https://github.com/April-Aries/Transfer-Flow-Utility/)
-- [Commit we demoed]()
+- [Commit we demoed (`d2ca832`)](https://github.com/April-Aries/Transfer-Flow-Utility/commit/d2ca832b11cb8c4f3954d7cb13f6f067f6b677bc)
+- [Demo video](https://youtu.be/JtADCNzMP8U)
 - [README](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/README.md)
 - [DECISIONS.md](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/docs/DECISIONS.md)
 - [Project Overview](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/docs/PROJECT_OVERVIEW.md)
@@ -142,4 +150,6 @@ All decisions are in [`DECISIONS.md`](https://github.com/April-Aries/Transfer-Fl
 - [Example handoff document](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/handoffs/2026-12-11-skill-arch-pr67.md)
 - [Prompt test suite](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/tests/README.md)
 - [Peer review by another team (issue #23)](https://github.com/April-Aries/Transfer-Flow-Utility/issues/23)
-- [Evaluation 1 session record](https://github.com/April-Aries/Transfer-Flow-Utility/blob/0f111f0/tests/evaluation/evaluation-1/README.md)
+- [Evaluation 1 session record](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/tests/evaluation/evaluation-1/README.md)
+- [Evaluation 2 session record](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/tests/evaluation/evaluation-2/README.md)
+- [Evaluation results](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/tests/evaluation/result.md)
