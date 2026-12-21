@@ -33,7 +33,7 @@ There is no server, user interface, API key, or application code of our own. The
 6. **Take the quiz.** The agent explains each wrong answer, or sends the question back to the giver if the document is unclear.
 7. **Approve.** The receiver approves the PR, which completes the handoff.
 
-The two people work in separate sessions and share only the document and its PR. Everything the next step needs, including quiz results, is therefore stored in the document.
+The two people work in separate sessions, so the document and its PR carry everything the next step needs, including quiz results.
 
 ### Which AI approach we chose, and why
 
@@ -48,7 +48,7 @@ We chose a **workflow in which an agent carries out each step**. We fixed the or
 | Decided by | What |
 |---|---|
 | **The model** | Which sources matter (the giver can also specify them), the wording of the draft, what is missing, the quiz questions, and whether an answer is correct |
-| **Rules in our prompts** | The order of steps, the document format, the limits of the quiz, and that the AI never commits, pushes, approves, or merges |
+| **Rules in our prompts** | The order of steps, the document format, the limits of the quiz, and that the AI does not commit or push unless asked, and never approves or merges |
 | **People** | Whether each item is true, the right quiz answers, what to fix, what to post, and whether the handoff is complete |
 
 We have no code that enforces these rules, so a model could break one. This is why opening and approving the PR, where a mistake costs the most, are left to people.
@@ -67,12 +67,12 @@ We have no code that enforces these rules, so a model could break one. This is w
 
 ### Key architectural decisions
 
-| Decision | Why | Rejected alternative or cost |
-|---|---|---|
-| Use the team's own coding agent | It can already read the repository, and there is nothing to host | Users need Claude Code or Codex, and results can differ between models |
-| One template shared by all skills | The skills pass work through the document | A copy in each skill, which would drift apart |
-| Separate skills with a thin entry point | Each rule lives in one place | Repeating all rules in one large skill |
-| Update the document instead of regenerating it | It keeps the giver's corrections and shows the receiver what changed | A separate update skill with duplicate rules |
+| Decision                                       | Why                                                                                        | Rejected alternative or cost                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Use the team's own coding agent                | It can already read the repository or any information needed, and there is nothing to host | Users need Claude Code or Codex, and results can differ between models |
+| One template shared by all skills              | The skills pass work through the document                                                  | A copy in each skill, which would drift apart                          |
+| Separate skills with a thin entry point        | Each rule lives in one place                                                               | Repeating all rules in one large skill                                 |
+| Update the document instead of regenerating it | It keeps the giver's corrections and shows the receiver what changed                       | A separate update skill with duplicate rules                           |
 
 All decisions are in [`DECISIONS.md`](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/docs/DECISIONS.md). What each prompt says is summarized in the [prompt card](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/docs/PROMPT_CARD.md), and our 39 prompt test cases are in the [test suite](https://github.com/April-Aries/Transfer-Flow-Utility/blob/main/tests/README.md).
 
@@ -86,11 +86,11 @@ All decisions are in [`DECISIONS.md`](https://github.com/April-Aries/Transfer-Fl
 
 ### Main user experience decisions
 
-- **Draft first then ask.** Correcting a draft is easier than answering a list of questions, so the agent asks only for the scope before drafting, and only if it is unclear.
-- **Show what is not known.** A visible gap is safer than a guess that looks like a fact.
-- **The giver answers the quiz first.** This finds wrong keys, ambiguous questions, and gaps in the document before the receiver sees them.
-- **A wrong answer may be the document's fault.** The agent checks this first. If the document is unclear, the giver fixes it. If not, the agent explains the point, and the receiver restates it in their own words.
-- **Keep the quiz low-pressure.** It is open book and mostly multiple choice, with an "I'm not sure" option and no score.
+- **Draft first then ask:** Correcting a draft is easier than answering a list of questions, so the agent asks only for the scope before drafting, and only if it is unclear.
+- **Show what is not known:** A visible gap is safer than a guess that looks like a fact.
+- **The giver answers the quiz first:** This finds wrong keys, ambiguous questions, and gaps in the document before the receiver sees them.
+- **A wrong answer may be the document's fault:** The agent checks this first. If the document is unclear, the giver fixes it. If not, the agent explains the point, and the receiver restates it in their own words.
+- **Keep the quiz low-pressure:** It is open book and mostly multiple choice, with an "I'm not sure" option and no score.
 
 ### What we learned from user testing
 
@@ -100,7 +100,7 @@ All decisions are in [`DECISIONS.md`](https://github.com/April-Aries/Transfer-Fl
 |---|---|
 | Quiz results were too general | Each question shows its topic ([#32](https://github.com/April-Aries/Transfer-Flow-Utility/pull/32)) |
 | A quiz could have only one question | At least two, covering both the Why and the What ([#32](https://github.com/April-Aries/Transfer-Flow-Utility/pull/32)) |
-| Answers were generated before the giver confirmed anything | The giver answers first ([#33](https://github.com/April-Aries/Transfer-Flow-Utility/pull/33)) |
+| Answers were generated before the giver confirmed anything | The giver answers before seeing the AI's answer key ([#33](https://github.com/April-Aries/Transfer-Flow-Utility/pull/33)) |
 | The skill asked for input it could find itself | It finds the document and the mode on its own ([#33](https://github.com/April-Aries/Transfer-Flow-Utility/pull/33)) |
 | There was no clear limit on explanations | At most two, and the receiver can turn to the giver at any time ([#33](https://github.com/April-Aries/Transfer-Flow-Utility/pull/33)) |
 
@@ -110,22 +110,22 @@ All decisions are in [`DECISIONS.md`](https://github.com/April-Aries/Transfer-Fl
 |---|---|
 | Receiver 1 wanted the development conventions and who to ask about what | Optional Development Conventions and FAQ, each item with a source ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)) |
 | Receiver 2 wanted three concrete actions first, then the decision history | An optional Quick Start of one to three actions taken from Next Steps ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)) |
-| Receiver 2 preferred our tool's document for starting work, but found the shorter hand-written one easier to scan, and saw the same limit stated in several places | The document is written action-first, and each fact appears once ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)) |
+| Receiver 2 preferred our tool's document for starting work, but found the shorter hand-written one easier to scan, and saw the same limit stated in several places | The document is written action-first and repeats a fact only in the short Quick Start ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)) |
 
-Evaluation 1 also showed where the giver's time goes. With our tool, writing the draft took 4 minutes instead of 50, but checking and correcting it took 23 minutes instead of 5. This fits our choice that the giver corrects a draft, but it also means checking is now the slow part. The changes in #77 came after both sessions, so no user has tried them yet.
+Evaluation 1 also showed where the giver's time goes. With our tool, writing the draft took 4 minutes instead of 50, but checking and correcting it took 23 minutes instead of 5. This fits our choice that the giver corrects a draft, but it also means checking is now the slow part. The changes in #77 came after both sessions, so neither evaluation tested them.
 
 ### What changed in Phase 3
 
-- **One entry point.** Users no longer need to know which skill comes next ([#48](https://github.com/April-Aries/Transfer-Flow-Utility/pull/48)).
-- **Consistent skills.** The skills gave different instructions, so we aligned them. We also removed a `Confirmed by` field that nobody knew who should fill in. Approving the PR is now the only confirmation ([#62](https://github.com/April-Aries/Transfer-Flow-Utility/pull/62)).
-- **Fixes from an end-to-end trial.** We ran the whole handoff in a sample project, with an AI playing both people, and found seven problems. After our changes, a second run showed five fixed and two partly fixed ([#73](https://github.com/April-Aries/Transfer-Flow-Utility/pull/73)). The most important fix is that the agent had recorded its own suggestion as the giver's words, and now it asks instead. The two partly fixed problems are quiz options that give the answer away and revised questions that lose their original point. The giver still has to check for both. The model also changed between the runs, so our edits may not explain every improvement.
-- **Changes after the evaluations.** Quick Start, Development Conventions, and FAQ, described above ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)).
+- **One entry point:** Users no longer need to know which skill comes next ([#48](https://github.com/April-Aries/Transfer-Flow-Utility/pull/48)).
+- **Consistent skills:** The skills gave different instructions, so we aligned them. We also removed a `Confirmed by` field that nobody knew who should fill in. Approving the PR is now the only confirmation ([#62](https://github.com/April-Aries/Transfer-Flow-Utility/pull/62)).
+- **Fixes from an end-to-end trial:** We ran the whole handoff in a sample project, with an AI playing both people, and found seven problems. After our changes, a second run showed five fixed and two partly fixed ([#73](https://github.com/April-Aries/Transfer-Flow-Utility/pull/73)). The most important fix is that the agent had recorded its own suggestion as the giver's words, and now it asks instead. The two partly fixed problems are quiz options that give the answer away and revised questions that lose their original point. The giver still has to check for both. The model also changed between the runs, so our edits may not explain every improvement.
+- **Changes after the evaluations:** Quick Start, Development Conventions, and FAQ, described above ([#77](https://github.com/April-Aries/Transfer-Flow-Utility/pull/77)).
 
 ### What the design does not solve yet
 
-- **Integration.** Each skill reads one document, so comparing decisions across several handoffs is still done by hand ([#63](https://github.com/April-Aries/Transfer-Flow-Utility/issues/63)).
-- **Non-technical teams.** Both people need Git, GitHub, and a coding agent.
-- **The answer key depends on trust.** It is collapsed in the document, not hidden.
+- **Integration:** Each skill reads one document, so comparing decisions across several handoffs is still done by hand ([#63](https://github.com/April-Aries/Transfer-Flow-Utility/issues/63)).
+- **Non-technical teams:** Both people need Git, GitHub, and a coding agent.
+- **The answer key depends on trust:** It is collapsed in the document, not hidden.
 
 ## Evaluation section
 
