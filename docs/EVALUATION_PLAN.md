@@ -68,7 +68,7 @@ We will know our tool works if, compared with the baseline condition, the receiv
 ### Limitation
 
 - Transfer-Flow-Utility is a no-code project. The evaluation performance may not reveal the scenario with a heavy code base.
-- Both pair are not fair evaluation. Asking 2 test-takers to complete 2 sessions is unfair to the first session since the test-takers know the project in the first session. Asking 4 test-takers to complete 2 separate sessions is unfair since different test-takers have different understanding to the same project.
+- Although we reversed the order of the two conditions across pairs to reduce practice effects, receivers may still benefit from their familiarity with the project during the second session. Additionally, the small sample size and differences in quiz difficulty may limit the generalizability of the results.
 
 ### Minimum Evidence Threshold
 
