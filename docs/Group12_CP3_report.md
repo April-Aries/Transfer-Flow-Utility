@@ -16,11 +16,13 @@
 
 ### Did the handoff help the next developer?
 
-Both receivers answered more questions correctly and asked fewer clarification questions with Transfer Flow Utility. Measured handoff time fell from **73 to 37 minutes** for one pair and **40 to 24 minutes** for the other. The givers spent more time checking and correcting the AI drafts, but the time saved on drafting alone covered that extra work in both pairs.
+Both receivers answered more questions correctly and asked fewer clarification questions with Transfer Flow Utility. Measured handoff time fell from **73 to 37 minutes** for one pair and **40 to 24 minutes** for the other. The givers spent more time checking and correcting the AI drafts, but both givers saved enough time on document preparation alone to cover that extra work.
 
 ### Method and success criteria
 
-We compared two ways of preparing the handoff document. Two members of our team each handed off [Issue #71](https://github.com/April-Aries/Transfer-Flow-Utility/issues/71) to an external receiver. The task was to understand which concepts the handoff quiz should test and how to change the project. Each receiver worked with the same giver twice. In the manual condition, the giver summarized the issue. In the tool condition, the giver used Claude Code to draft the handoff, resolve open questions and correct the document. The receiver could consult project materials and ask the giver questions before taking a five-item assessment.
+We compared two ways of preparing the handoff document. Two members of our team each handed off [Issue #71](https://github.com/April-Aries/Transfer-Flow-Utility/issues/71) to an external receiver. The task was to understand which concepts the handoff quiz should test and how to change the project. Each receiver worked with the same giver twice. In the manual condition, both givers copied the main sections of Issue #71, from Goal through Scope, into their handoff documents. In the tool condition, the giver used Claude Code to draft the handoff, resolve open questions and correct the document. The receiver could consult project materials and ask the giver questions before taking a five-item assessment.
+
+For both pairs and in both conditions, document preparation included reading the issue, reviewing the project to understand its context, organizing the information for the receiver, and producing the initial handoff document. We timed review and correction separately and excluded quiz generation and verification from total handoff time.
 
 [Luke and Kano](../tests/evaluation/evaluation-1/README.md) tried the manual handoff first. [Freddy and Justin](../tests/evaluation/evaluation-2/README.md) tried the tool first. Both pairs used form A in the first session and form B in the second. Form A included four multiple-choice questions and one written response. Form B had five multiple-choice questions. Each correct answer earned one point. The written response on form A earned the point only if it covered all three key points in the answer key. Justin completed both assessments closed book, without AI or translation assistance. Pair 1's record does not specify the same restrictions.
 
@@ -35,22 +37,22 @@ Our [evaluation plan](./EVALUATION_PLAN.md#minimum-evidence-threshold) required 
 | Correct answers out of 5 | 1 | 3 | 3 | 4 |
 | Receiver clarification questions | 7 | 0 | 4 | 2 |
 | Reported factual errors | 0 | 0 | 0 | 0 |
-| Drafting (min) | 50 | 4 | 25 | 5 |
+| Document preparation (min) | 50 | 4 | 25 | 5 |
 | Review and correction (min) | 5 | 23 | 5 | 12 |
 | Handoff meeting (min) | 18 | 10 | 10 | 7 |
 | **Total handoff time (min)** | **73** | **37** | **40** | **24** |
 | Assessment time (min, excluded) | 12 | 14 | 8 | 11 |
 | Ease (1 = difficult, 5 = easy) | 2 | 4 | 4 | 3 |
 
-We calculated total handoff time by adding the time spent drafting, reviewing and correcting the document, and meeting with the receiver. We recorded assessment time separately. We counted questions the receiver asked in the meeting. The tool's questions to the giver were excluded.
+Total handoff time included document preparation, review and correction, and the handoff meeting. We recorded assessment time separately. We counted questions the receiver asked in the meeting. The tool's questions to the giver were excluded.
 
-Luke saved 46 minutes drafting and eight minutes in the meeting, while review took 18 minutes longer. The net saving was 36 minutes (49.3%). Freddy saved 20 minutes drafting and three minutes in the meeting, while review took seven minutes longer. The net saving was 16 minutes (40%). Kano spent two more minutes on the assessment in the tool condition, and Justin spent three more.
+Luke saved 46 minutes on document preparation and eight minutes in the meeting, while review took 18 minutes longer. The net saving was 36 minutes (49.3%). Freddy saved 20 minutes on document preparation and three minutes in the meeting, while review took seven minutes longer. The net saving was 16 minutes (40%). Kano spent two more minutes on the assessment in the tool condition, and Justin spent three more.
 
 Ease ratings moved in opposite directions. Pair 1's rating rose from 2 to 4. Kano still wanted clearer development conventions and guidance on whom to ask for help. Justin found the shorter manual document easier to scan. He preferred the tool document for starting work because it identified the pull request target and the files to update. He suggested opening with three concrete actions and moving the decision history below them.
 
 ### Handoff study conclusions
 
-**Both pairs met all four success criteria.** Drafting accounted for the largest time savings. Even with the extra review and correction time, both pairs cut total handoff time by at least 40%. Both receivers asked fewer questions and scored higher on assessments covering the reasons behind decisions (Why) and the current status and next steps (What). This suggests they needed less clarification to understand the task. We recorded only total scores, so we cannot measure improvement in each area separately.
+**Both pairs met all four success criteria.** Both givers saved the most time on document preparation. Even with the extra review and correction time, both pairs cut total handoff time by at least 40%. Both receivers asked fewer questions and scored higher on assessments covering the reasons behind decisions (Why) and the current status and next steps (What). This suggests they needed less clarification to understand the task. We recorded only total scores, so we cannot measure improvement in each area separately.
 
 One detail illustrates what mattered to the receivers. How many questions could the quiz ask about a single concept? Pair 1's manual handoff left that open. The tool handoff specified a maximum of two. In Pair 2, Justin had the same question after reading the manual version. A developer changing the quiz rules would need that answer before starting work.
 
