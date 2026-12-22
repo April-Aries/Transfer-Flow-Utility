@@ -24,29 +24,27 @@ We will know our tool works if, compared with the baseline condition, the receiv
 
 ### Target Users
 
-- **Who:**
-    1. Four students from Yuan Ze University (YZU), tested as two pairs. In each pair, one person acts as the giver and the other as the receiver, using Transfer-Flow-Utility as the testing project.
-    2. Four university students outside our team who have worked on a course team project, tested as two pairs. In each pair, one person acts as the giver and the other as the receiver.
-- **How we will reach them:** Through our personal networks, such as classmates from other courses and friends in other departments, starting with the people we interviewed for the Problem Statement if they are willing. Each team member is responsible for inviting at least one participant.
+- **Who:** Two university students outside our team, tested as two pairs. In each pair, members in our team (Luke and Freddy) acts as the giver and the two university students as the receiver, using Transfer-Flow-Utility as the testing project.
+- **How we will reach them:** Through our personal networks, such as classmates from other courses and friends in other departments.
 
 ### Method
 
-**Design.** Each pair completes two handoff sessions: one with our tool and one without it (the baseline). In the baseline, the giver manually completes the same structured handoff template used in the tool condition, without assistance from the Transfer Flow Utility or another AI tool. In both conditions, the giver then conducts a brief handoff meeting with the receiver for approximately 10 minutes.
+**Design.** Each pair completes two handoff sessions: one with our tool and one without it (the baseline). In the baseline, the giver manually completes the same structured handoff template used in the tool condition, without assistance from the Transfer Flow Utility or another AI tool. In both conditions, the giver then conducts a brief handoff meeting with the receiver.
 
 | Pair | Session 1 | Session 2 |
 |---|---|---|
-| Pair 1 (YZU) | baseline | with tool |
+| Pair 1 | baseline | with tool |
 | Pair 2 | with tool | baseline |
 
 **Materials.** We will use Transfer Flow Utility as the testing project, includes code base, git history, documents, the decisions and their reasons, the completed work, the current status, and the next step.
 
 **Procedure for each session**
 
-1. The giver studies the materials so they can act as the person who did the work.
-2. The giver hands off the work to the receiver, with or without the tool.
-3. The receiver answers a short quiz about the decisions, reasons, status, and next step, without help from the giver.
-4. Both participants rate how easy the handoff was to communicate and understand, on a scale from 1 (very hard) to 5 (very easy).
-5. We hold a short interview with both participants about what was clear, what was missing, and how the handoff felt. After their second session, we also ask which of the two handoffs felt easier and why.
+1. Giver drafted handoff by hand / skill, generated quiz by skill, then assigned issue to receiver.
+2. Receiver read materials. Receiver is allowed to clarify if anything is uncertain.
+3. Receiver took quizzes.
+4. Participants rated how easy the handoff was to communicate and understand, on a scale from 1 (very hard) to 5 (very easy).
+5. A short interview with both participants about what was clear, what was missing, and how the handoff felt. After their second session, we also ask which of the two handoffs felt easier and why.
 
 **Metrics**
 
@@ -70,7 +68,7 @@ We will know our tool works if, compared with the baseline condition, the receiv
 ### Limitation
 
 - Transfer-Flow-Utility is a no-code project. The evaluation performance may not reveal the scenario with a heavy code base.
-- Both pair are not fair evaluation. Asking 2 test-takers to complete 2 sessions is unfair to the first session since the test-takers know the project in the first session. Asking 4 test-takers to complete 2 separate sessions is unfair since different test-takers have different understanding to the same project.
+- Although we reversed the order of the two conditions across pairs to reduce practice effects, receivers may still benefit from their familiarity with the project during the second session. Additionally, the small sample size and differences in quiz difficulty may limit the generalizability of the results.
 
 ### Minimum Evidence Threshold
 
